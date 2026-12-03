@@ -2,12 +2,13 @@ import { chipClass } from './chipClass.js'
 
 /**
  * Selección única con chips (prenda, color, talla, filtros).
- * @param {{ label: string, options: Array<{ value: string, label: string }>, value: string, onChange: (value: string) => void }} props
+ * Con hideLabel el título solo lo leen los lectores de pantalla (cuando los chips ya se explican solos).
+ * @param {{ label: string, options: Array<{ value: string, label: string }>, value: string, onChange: (value: string) => void, hideLabel?: boolean }} props
  */
-export default function OptionGroup({ label, options, value, onChange }) {
+export default function OptionGroup({ label, options, value, onChange, hideLabel = false }) {
   return (
-    <fieldset className="space-y-2">
-      <legend className="text-sm font-semibold">{label}</legend>
+    <fieldset className={hideLabel ? '' : 'space-y-2'}>
+      <legend className={hideLabel ? 'sr-only' : 'text-sm font-semibold'}>{label}</legend>
       <div className="flex flex-wrap gap-2">
         {options.map((option) => (
           <button
