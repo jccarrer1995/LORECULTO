@@ -4,6 +4,15 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#0a0a0a" />
+    <!-- Aplica el tema guardado antes de pintar para evitar un destello oscuro. Clave y colores: src/utils/theme.js -->
+    <script>
+      try {
+        if (localStorage.getItem('loreculto:theme') === 'light') {
+          document.documentElement.dataset.theme = 'light'
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#faf7f2')
+        }
+      } catch {}
+    </script>
     <meta name="description" content="LoreCulto: camisetas con el lore de internet. Piezas de culto para quienes entienden la referencia. Envíos a todo Ecuador." />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="canonical" href="%VITE_SITE_URL%/" />

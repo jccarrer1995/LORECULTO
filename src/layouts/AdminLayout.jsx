@@ -1,6 +1,7 @@
 import { NavLink, Outlet } from 'react-router'
 import BrandLogo from '../components/BrandLogo.jsx'
 import Button from '../components/ui/Button.jsx'
+import ThemeToggle from '../components/ui/ThemeToggle.jsx'
 import { logOut, signInWithGoogle, useAdminSession } from '../lib/auth.js'
 
 const links = [
@@ -57,9 +58,12 @@ export default function AdminLayout() {
   return (
     <div className="flex min-h-dvh flex-col md:flex-row">
       <aside className="border-b border-line bg-panel md:w-60 md:border-r md:border-b-0">
-        <div className="flex items-center justify-between p-4 md:block">
+        <div className="flex items-center justify-between gap-3 p-4 md:block">
           <BrandLogo className="h-auto w-32 md:w-44" />
-          <p className="text-xs text-bone/50 md:mt-1">{user.email}</p>
+          <div className="flex items-center gap-3 md:mt-2 md:justify-between">
+            <p className="text-xs text-bone/50">{user.email}</p>
+            <ThemeToggle />
+          </div>
         </div>
         <nav className="flex gap-1 overflow-x-auto px-2 pb-2 md:flex-col md:pb-4">
           {links.map(({ to, label, end }) => (
