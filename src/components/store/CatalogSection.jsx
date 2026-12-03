@@ -22,7 +22,7 @@ function EmptyCatalog({ filtered, onClear }) {
 
 /** Catálogo público con filtros por prenda y color. */
 export default function CatalogSection() {
-  const { designs, garments, garmentsById, loading, error, reload } = useCatalog()
+  const { designs, garments, garmentsById, ready, loading, error, reload } = useCatalog()
   const [filters, setFilters] = useState(NO_FILTERS)
   const shown = filterDesigns(designs, filters)
   const isFiltered = filters !== NO_FILTERS
@@ -35,7 +35,7 @@ export default function CatalogSection() {
         </h2>
         {designs.length > 0 && <CatalogFilters garments={garments} filters={filters} onChange={setFilters} />}
       </div>
-      <AsyncStatus loading={loading} error={error} onRetry={reload} hasData={designs.length > 0} fallback={<CatalogSkeleton />}>
+      <AsyncStatus loading={loading} error={error} onRetry={reload} hasData={ready} fallback={<CatalogSkeleton />}>
         {shown.length > 0 ? (
           <CatalogGrid designs={shown} garmentsById={garmentsById} />
         ) : (

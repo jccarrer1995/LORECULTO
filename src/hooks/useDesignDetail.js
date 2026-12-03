@@ -20,13 +20,14 @@ const loadDesignDetail = async (slug) => {
  */
 export function useDesignDetail(slug) {
   const loader = useCallback(() => loadDesignDetail(slug), [slug])
-  const { data, loading, error, reload } = useAsyncData(loader)
+  const { data, ready, loading, error, reload } = useAsyncData(`design:${slug}`, loader)
 
   return {
     design: data?.design ?? null,
     garments: data?.garments ?? [],
     deliveryNotice: data?.deliveryNotice ?? DEFAULT_STORE_CONFIG.avisoEntrega,
     notFound: Boolean(data) && !data.design && !loading && !error,
+    ready,
     loading,
     error,
     reload,

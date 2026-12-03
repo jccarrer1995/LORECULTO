@@ -16,12 +16,12 @@ const DetailSkeleton = (
 
 export default function Design() {
   const { slug } = useParams()
-  const { design, garments, deliveryNotice, notFound, loading, error, reload } = useDesignDetail(slug)
+  const { design, garments, deliveryNotice, notFound, ready, loading, error, reload } = useDesignDetail(slug)
 
   if (notFound) return <NotFound />
 
   return (
-    <AsyncStatus loading={loading} error={error} onRetry={reload} hasData={Boolean(design)} fallback={DetailSkeleton}>
+    <AsyncStatus loading={loading} error={error} onRetry={reload} hasData={ready} fallback={DetailSkeleton}>
       {design && <DesignDetail key={design.id} design={design} garments={garments} deliveryNotice={deliveryNotice} />}
     </AsyncStatus>
   )

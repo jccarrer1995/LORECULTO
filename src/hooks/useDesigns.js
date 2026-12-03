@@ -20,7 +20,7 @@ const nextOrder = (designs) => Math.max(0, ...designs.map(({ orden }) => orden ?
 
 /** Diseños del panel, con las prendas y drops que necesita el formulario, y sus acciones. */
 export function useDesigns() {
-  const { data, loading, error, reload, mutate } = useAsyncData(loadDesignsPage)
+  const { data, ready, loading, error, reload, mutate } = useAsyncData('admin:designs', loadDesignsPage)
   const { designs, garments, drops } = data ?? EMPTY
   const garmentIds = garments.map(({ id }) => id)
 
@@ -42,6 +42,7 @@ export function useDesigns() {
     designs,
     garments,
     drops,
+    ready,
     loading,
     error,
     reload,

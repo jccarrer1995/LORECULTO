@@ -3,10 +3,11 @@ import { useAsyncData } from './useAsyncData.js'
 
 /** Lista de drops del panel y sus acciones. */
 export function useDrops() {
-  const { data, loading, error, reload, mutate } = useAsyncData(getDrops)
+  const { data, ready, loading, error, reload, mutate } = useAsyncData('admin:drops', getDrops)
 
   return {
     drops: data ?? [],
+    ready,
     loading,
     error,
     reload,

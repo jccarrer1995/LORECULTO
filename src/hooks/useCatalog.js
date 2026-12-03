@@ -12,8 +12,8 @@ const loadCatalog = async () => {
 
 /** Catálogo público: diseños visibles de drops activos y prendas activas (para precios y filtros). */
 export function useCatalog() {
-  const { data, loading, error, reload } = useAsyncData(loadCatalog)
+  const { data, ready, loading, error, reload } = useAsyncData('catalog', loadCatalog)
   const { designs, garments } = data ?? EMPTY
 
-  return { designs, garments, garmentsById: indexById(garments), loading, error, reload }
+  return { designs, garments, garmentsById: indexById(garments), ready, loading, error, reload }
 }

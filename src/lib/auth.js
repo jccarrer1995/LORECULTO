@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { getAuth, GoogleAuthProvider, onAuthStateChanged, signInWithPopup, signOut } from 'firebase/auth'
-import { doc, getDoc } from 'firebase/firestore'
+import { doc, getDoc } from 'firebase/firestore/lite'
 import { app, db } from './firebase.js'
 
 // Solo el panel importa este archivo, así la tienda no carga Firebase Auth.

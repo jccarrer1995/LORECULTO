@@ -11,7 +11,7 @@ import { useDrops } from '../../hooks/useDrops.js'
 const CLOSED = { open: false, drop: null }
 
 export default function Drops() {
-  const { drops, loading, error, reload, saveDrop, toggleDrop } = useDrops()
+  const { drops, ready, loading, error, reload, saveDrop, toggleDrop } = useDrops()
   const { actionError, guard } = useActionError()
   const [form, setForm] = useState(CLOSED)
 
@@ -33,7 +33,7 @@ export default function Drops() {
         />
       )}
       <Alert tone="error">{actionError}</Alert>
-      <AsyncStatus loading={loading} error={error} onRetry={reload} hasData={drops.length > 0}>
+      <AsyncStatus loading={loading} error={error} onRetry={reload} hasData={ready}>
         <DropList drops={drops} onToggle={guard(toggleDrop)} onEdit={(drop) => setForm({ open: true, drop })} />
       </AsyncStatus>
     </div>

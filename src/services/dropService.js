@@ -1,4 +1,4 @@
-import { collection, doc, getDocs, orderBy, query, updateDoc, where } from 'firebase/firestore'
+import { collection, doc, getDocs, orderBy, query, updateDoc, where } from 'firebase/firestore/lite'
 import { db } from '../lib/firebase.js'
 import { COLLECTIONS } from '../utils/constants.js'
 import { validateDrop } from '../utils/validation.js'
@@ -10,8 +10,8 @@ import { assertValid, createWithId, mapDocs, withoutSlug, withTimestamps } from 
  * @property {string} nombre
  * @property {string} slug
  * @property {boolean} activo
- * @property {import('firebase/firestore').Timestamp} fechaInicio
- * @property {import('firebase/firestore').Timestamp | null} fechaFin
+ * @property {import('firebase/firestore/lite').Timestamp} fechaInicio
+ * @property {import('firebase/firestore/lite').Timestamp | null} fechaFin
  */
 
 const dropsRef = collection(db, COLLECTIONS.DROPS)

@@ -1,4 +1,4 @@
-import { collection, doc, getDoc, getDocs, orderBy, query, updateDoc, where, writeBatch } from 'firebase/firestore'
+import { collection, doc, getDoc, getDocs, orderBy, query, updateDoc, where, writeBatch } from 'firebase/firestore/lite'
 import { db } from '../lib/firebase.js'
 import { COLLECTIONS } from '../utils/constants.js'
 import { validateDesign } from '../utils/validation.js'

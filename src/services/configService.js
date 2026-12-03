@@ -1,4 +1,4 @@
-import { doc, getDoc, setDoc, writeBatch } from 'firebase/firestore'
+import { doc, getDoc, setDoc, writeBatch } from 'firebase/firestore/lite'
 import { db } from '../lib/firebase.js'
 import { COLLECTIONS, DEFAULT_GARMENTS, DEFAULT_STORE_CONFIG, STORE_CONFIG_ID } from '../utils/constants.js'
 import { withTimestamps } from './shared.js'

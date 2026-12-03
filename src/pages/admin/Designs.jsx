@@ -33,11 +33,11 @@ function MissingSetup({ hasGarments, hasDrops }) {
 }
 
 export default function Designs() {
-  const { designs, garments, drops, loading, error, reload, saveDesign, moveDesign, toggleVisibility } = useDesigns()
+  const { designs, garments, drops, ready, loading, error, reload, saveDesign, moveDesign, toggleVisibility } = useDesigns()
   const { actionError, guard } = useActionError()
   const [form, setForm] = useState(CLOSED)
 
-  const ready = garments.length > 0 && drops.length > 0
+  const canCreate = garments.length > 0 && drops.length > 0
   const visibleCount = designs.filter(({ visible }) => visible).length
   const dropNames = Object.fromEntries(drops.map(({ id, nombre }) => [id, nombre]))
 
@@ -48,13 +48,13 @@ export default function Designs() {
         description={`${visibleCount} visibles de ${designs.length}. El orden de esta lista es el de la tienda.`}
         action={
           !form.open && (
-            <Button disabled={!ready} onClick={() => setForm({ open: true, design: null })}>
+            <Button disabled={!canCreate} onClick={() => setForm({ open: true, design: null })}>
               Nuevo diseño
             </Button>
           )
         }
       />
-      <AsyncStatus loading={loading} error={error} onRetry={reload} hasData={designs.length > 0 || ready}>
+      <AsyncStatus loading={loading} error={error} onRetry={reload} hasData={ready}>
         <MissingSetup hasGarments={garments.length > 0} hasDrops={drops.length > 0} />
         {visibleCount > MAX_VISIBLE_DESIGNS && (
           <Alert>

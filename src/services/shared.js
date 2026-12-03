@@ -1,17 +1,17 @@
-import { doc, runTransaction, serverTimestamp } from 'firebase/firestore'
+import { doc, runTransaction, serverTimestamp } from 'firebase/firestore/lite'
 import { db } from '../lib/firebase.js'
 import { ValidationError } from '../utils/validation.js'
 
 /**
  * Convierte un DocumentSnapshot en un objeto plano con su id.
- * @param {import('firebase/firestore').DocumentSnapshot} snap
+ * @param {import('firebase/firestore/lite').DocumentSnapshot} snap
  * @returns {Record<string, any> & { id: string }}
  */
 export const mapDoc = (snap) => ({ id: snap.id, ...snap.data() })
 
 /**
  * Convierte el resultado de una consulta en una lista de objetos planos.
- * @param {import('firebase/firestore').QuerySnapshot} snapshot
+ * @param {import('firebase/firestore/lite').QuerySnapshot} snapshot
  * @returns {Array<Record<string, any> & { id: string }>}
  */
 export const mapDocs = (snapshot) => snapshot.docs.map(mapDoc)
