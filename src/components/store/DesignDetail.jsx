@@ -12,8 +12,8 @@ export default function DesignDetail({ design, garments, deliveryNotice }) {
 
   return (
     <article className="grid gap-8 md:grid-cols-2 md:gap-12">
-      <title>{`${design.nombre} · LORECULTO`}</title>
-      <meta name="description" content={design.descripcion || `Camiseta ${design.nombre} de LORECULTO.`} />
+      <title>{`${design.nombre} · LoreCulto`}</title>
+      <meta name="description" content={design.descripcion || `Camiseta ${design.nombre} de LoreCulto.`} />
       <DesignGallery key={comboKey} images={selection.images} name={design.nombre} />
       <PurchasePanel design={design} selection={selection} deliveryNotice={deliveryNotice} />
     </article>

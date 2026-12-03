@@ -8,7 +8,7 @@ const bodyText = 'space-y-4 text-lg leading-relaxed text-bone/80'
 export default function About() {
   return (
     <article className="mx-auto max-w-3xl space-y-14 py-6">
-      <title>Nosotros · LORECULTO</title>
+      <title>Nosotros · LoreCulto</title>
       <meta
         name="description"
         content="LoreCulto: ropa inspirada en memes y cultura de internet, estampada bajo pedido en Ecuador."
