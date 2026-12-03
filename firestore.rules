@@ -1,0 +1,73 @@
+rules_version = '2';
+
+// Reglas base de LORECULTO. Ver README, sección 9.
+// Administradores: un documento admins/{correo} creado a mano desde la consola de Firebase.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return signedIn()
+        && exists(/databases/$(database)/documents/admins/$(request.auth.token.email));
+    }
+
+    // Lista de administradores: cada uno solo puede comprobar su propio documento.
+    match /admins/{email} {
+      allow get: if signedIn() && request.auth.token.email == email;
+      allow list, write: if false;
+    }
+
+    // Catálogo público
+    match /prendas/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /drops/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Los diseños ocultos solo los ve el panel. Las consultas públicas deben filtrar visible == true.
+    match /disenos/{id} {
+      allow read: if resource.data.visible == true || isAdmin();
+      allow write: if isAdmin();
+    }
+
+    match /config/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Seguimiento público por código, sin datos personales. No se puede listar.
+    match /seguimiento/{codigo} {
+      allow get: if true;
+      allow list, write: if isAdmin();
+    }
+
+    // Pedidos: el público solo puede crear uno nuevo en estado pendiente.
+    match /pedidos/{id} {
+      allow create: if request.resource.data.estado == 'pendiente_pago'
+        && request.resource.data.items is list
+        && request.resource.data.items.size() > 0
+        && request.resource.data.items.size() <= 20;
+      allow read, update, delete: if isAdmin();
+    }
+
+    // Privado
+    match /clientes/{id} {
+      allow read, write: if isAdmin();
+    }
+
+    match /inventario/{id} {
+      allow read, write: if isAdmin();
+    }
+
+    match /contadores/{id} {
+      allow read, write: if isAdmin();
+    }
+  }
+}

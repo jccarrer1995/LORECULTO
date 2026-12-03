@@ -466,9 +466,30 @@ Hay dos tipos de imagen por diseño:
 
 ## Desarrollo local
 
-*(Se completará al crear el proyecto.)*
+Requisitos: Node 20 o superior.
 
 ```bash
 npm install
-npm run dev
+cp .env.example .env.local   # y completar los valores de Firebase y Cloudinary
+npm run dev                  # http://localhost:5173
+npm run build                # genera dist/ para Firebase Hosting
 ```
+
+### Estructura
+
+```
+src/
+  main.jsx, router.jsx      Entrada y rutas (el panel /admin se carga aparte)
+  lib/firebase.js           Firebase App + Firestore
+  lib/auth.js               Login con Google y verificación de administrador (solo panel)
+  lib/cloudinary.js         URLs optimizadas y subida de mockups
+  layouts/                  StoreLayout (tienda) y AdminLayout (panel con login)
+  pages/store/              Portada, ficha, carrito, checkout, seguimiento, 404
+  pages/admin/              Resumen, diseños, drops, pedidos, inventario, configuración
+firestore.rules             Reglas de seguridad
+firebase.json, .firebaserc  Hosting (SPA) y Firestore del proyecto loreculto-prd
+```
+
+### Acceso al panel
+
+Un correo es administrador si existe el documento `admins/{correo}` en Firestore (sin campos obligatorios). Se crea a mano desde la consola de Firebase; nadie puede crearlo desde la web.
