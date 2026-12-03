@@ -1,4 +1,5 @@
 import { NavLink, Outlet } from 'react-router'
+import BrandLogo from '../components/BrandLogo.jsx'
 import { logOut, signInWithGoogle, useAdminSession } from '../lib/auth.js'
 
 const links = [
@@ -14,16 +15,15 @@ function Screen({ children }) {
   return (
     <div className="grid min-h-dvh place-items-center px-4">
       <div className="w-full max-w-sm space-y-6 rounded-2xl border border-line bg-panel p-8 text-center">
-        <p className="font-display text-2xl">
-          LORE<span className="text-acid">CULTO</span> <span className="text-bone/50">admin</span>
-        </p>
+        <BrandLogo variant="square" className="mx-auto h-auto w-40" priority />
+        <p className="text-sm font-semibold uppercase tracking-widest text-bone/50">Panel admin</p>
         {children}
       </div>
     </div>
   )
 }
 
-const button = 'w-full rounded-full bg-acid px-4 py-3 font-bold text-ink hover:brightness-110'
+const button = 'w-full rounded-full bg-culto px-4 py-3 font-bold text-white hover:brightness-110'
 
 export default function AdminLayout() {
   const { status, user } = useAdminSession()
@@ -59,9 +59,7 @@ export default function AdminLayout() {
     <div className="flex min-h-dvh flex-col md:flex-row">
       <aside className="border-b border-line bg-panel md:w-60 md:border-r md:border-b-0">
         <div className="flex items-center justify-between p-4 md:block">
-          <p className="font-display text-lg">
-            LORE<span className="text-acid">CULTO</span>
-          </p>
+          <BrandLogo className="h-auto w-32 md:w-44" />
           <p className="text-xs text-bone/50 md:mt-1">{user.email}</p>
         </div>
         <nav className="flex gap-1 overflow-x-auto px-2 pb-2 md:flex-col md:pb-4">
@@ -72,7 +70,7 @@ export default function AdminLayout() {
               end={end}
               className={({ isActive }) =>
                 `whitespace-nowrap rounded-lg px-3 py-2 text-sm font-semibold ${
-                  isActive ? 'bg-acid text-ink' : 'text-bone/70 hover:bg-line hover:text-bone'
+                  isActive ? 'bg-culto text-white' : 'text-bone/70 hover:bg-line hover:text-bone'
                 }`
               }
             >

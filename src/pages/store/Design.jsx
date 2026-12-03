@@ -5,7 +5,7 @@ export default function Design() {
   const { slug } = useParams()
   return (
     <Placeholder title="Ficha del diseño">
-      Diseño <code className="text-acid">{slug}</code>: mockups, prenda, color, talla, cantidad y
+      Diseño <code className="text-culto-light">{slug}</code>: mockups, prenda, color, talla, cantidad y
       tabla de medidas.
     </Placeholder>
   )

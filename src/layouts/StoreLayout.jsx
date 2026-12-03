@@ -1,19 +1,20 @@
 import { Link, NavLink, Outlet } from 'react-router'
+import BrandLogo from '../components/BrandLogo.jsx'
 
 const navClass = ({ isActive }) =>
-  `text-sm font-semibold uppercase tracking-wide transition-colors ${
-    isActive ? 'text-acid' : 'text-bone/70 hover:text-bone'
+  `text-xs font-semibold uppercase tracking-wide transition-colors sm:text-sm ${
+    isActive ? 'text-culto-light' : 'text-bone/70 hover:text-bone'
   }`
 
 export default function StoreLayout() {
   return (
     <div className="flex min-h-dvh flex-col">
       <header className="sticky top-0 z-20 border-b border-line bg-ink/90 backdrop-blur">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4">
-          <Link to="/" className="font-display text-xl tracking-tight">
-            LORE<span className="text-acid">CULTO</span>
+        <div className="mx-auto flex h-20 max-w-6xl items-center justify-between gap-3 px-4">
+          <Link to="/" aria-label="LoreCulto, ir al inicio" className="shrink-0">
+            <BrandLogo className="h-12 w-auto sm:h-18" priority />
           </Link>
-          <nav className="flex items-center gap-6">
+          <nav className="flex items-center gap-3 sm:gap-6">
             <NavLink to="/" end className={navClass}>
               Drops
             </NavLink>
@@ -22,7 +23,7 @@ export default function StoreLayout() {
             </NavLink>
             <Link
               to="/carrito"
-              className="rounded-full bg-acid px-4 py-2 text-sm font-bold text-ink hover:brightness-110"
+              className="whitespace-nowrap rounded-full bg-culto px-3 py-2 text-sm font-bold text-white hover:brightness-110 sm:px-4"
             >
               Carrito (0)
             </Link>
