@@ -33,13 +33,15 @@ function MissingSetup({ hasGarments, hasDrops }) {
 }
 
 export default function Designs() {
-  const { designs, garments, drops, ready, loading, error, reload, saveDesign, moveDesign, toggleVisibility } = useDesigns()
+  const { designs, garments, drops, topics, ready, loading, error, reload, saveDesign, moveDesign, toggleVisibility } =
+    useDesigns()
   const { actionError, guard } = useActionError()
   const [form, setForm] = useState(CLOSED)
 
   const canCreate = garments.length > 0 && drops.length > 0
   const visibleCount = designs.filter(({ visible }) => visible).length
   const dropNames = Object.fromEntries(drops.map(({ id, nombre }) => [id, nombre]))
+  const topicNames = Object.fromEntries(topics.map(({ id, nombre }) => [id, nombre]))
 
   return (
     <div className="space-y-6">
@@ -68,6 +70,7 @@ export default function Designs() {
             design={form.design}
             garments={garments}
             drops={drops}
+            topics={topics}
             onSave={(values) => saveDesign(form.design?.id ?? null, values)}
             onClose={() => setForm(CLOSED)}
           />
@@ -76,6 +79,7 @@ export default function Designs() {
         <DesignList
           designs={designs}
           dropNames={dropNames}
+          topicNames={topicNames}
           onToggle={guard(toggleVisibility)}
           onMove={guard(moveDesign)}
           onEdit={(design) => setForm({ open: true, design })}

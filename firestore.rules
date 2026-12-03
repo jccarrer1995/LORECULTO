@@ -31,6 +31,12 @@ service cloud.firestore {
       allow write: if isAdmin();
     }
 
+    // Temáticas del catálogo (pills: Alegría, Farra, Cumpleaños…)
+    match /tematicas/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
     // Los diseños ocultos solo los ve el panel. Las consultas públicas deben filtrar visible == true.
     match /disenos/{id} {
       allow read: if resource.data.visible == true || isAdmin();

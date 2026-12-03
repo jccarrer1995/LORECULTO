@@ -1,20 +1,12 @@
 import { COLORS } from '../../utils/constants.js'
 import OptionGroup from '../ui/OptionGroup.jsx'
+import ScrollRow from '../ui/ScrollRow.jsx'
 
 const ALL_GARMENTS = { value: '', label: 'Todas las prendas' }
 const COLOR_OPTIONS = [
   { value: '', label: 'Todos los colores' },
   ...Object.entries(COLORS).map(([value, label]) => ({ value, label })),
 ]
-
-/** En móvil cada grupo ocupa una fila y se desliza de lado si sus chips no caben. */
-function ScrollRow({ children }) {
-  return (
-    <div className="overflow-x-auto [scrollbar-width:none] sm:overflow-visible">
-      <div className="w-max sm:w-auto">{children}</div>
-    </div>
-  )
-}
 
 /**
  * Filtros del catálogo por prenda y color.

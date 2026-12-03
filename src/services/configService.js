@@ -1,6 +1,6 @@
 import { doc, getDoc, setDoc, writeBatch } from 'firebase/firestore/lite'
 import { db } from '../lib/firebase.js'
-import { COLLECTIONS, DEFAULT_GARMENTS, DEFAULT_STORE_CONFIG, STORE_CONFIG_ID } from '../utils/constants.js'
+import { COLLECTIONS, DEFAULT_GARMENTS, DEFAULT_STORE_CONFIG, DEFAULT_TOPICS, STORE_CONFIG_ID } from '../utils/constants.js'
 import { withTimestamps } from './shared.js'
 
 /**
@@ -37,13 +37,14 @@ export async function updateStoreConfig(changes) {
 }
 
 /**
- * Crea config/tienda y las prendas iniciales si aún no existen. No toca lo que ya existe.
+ * Crea config/tienda, las prendas y las temáticas iniciales si aún no existen. No toca lo que ya existe.
  * @returns {Promise<number>} cantidad de documentos creados
  */
 export async function ensureStoreDefaults() {
   const defaults = [
     [storeConfigRef, DEFAULT_STORE_CONFIG],
     ...DEFAULT_GARMENTS.map((garment) => [doc(db, COLLECTIONS.GARMENTS, garment.slug), garment]),
+    ...DEFAULT_TOPICS.map((topic) => [doc(db, COLLECTIONS.TOPICS, topic.slug), topic]),
   ]
   const snapshots = await Promise.all(defaults.map(([ref]) => getDoc(ref)))
   const missing = defaults.filter((_, index) => !snapshots[index].exists())

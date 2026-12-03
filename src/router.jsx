@@ -32,6 +32,7 @@ export const router = createBrowserRouter([
       { index: true, lazy: admin(() => import('./pages/admin/Dashboard.jsx')) },
       { path: 'disenos', lazy: admin(() => import('./pages/admin/Designs.jsx')) },
       { path: 'drops', lazy: admin(() => import('./pages/admin/Drops.jsx')) },
+      { path: 'tematicas', lazy: admin(() => import('./pages/admin/Topics.jsx')) },
       { path: 'pedidos', lazy: admin(() => import('./pages/admin/Orders.jsx')) },
       { path: 'inventario', lazy: admin(() => import('./pages/admin/Inventory.jsx')) },
       { path: 'configuracion', lazy: admin(() => import('./pages/admin/Settings.jsx')) },

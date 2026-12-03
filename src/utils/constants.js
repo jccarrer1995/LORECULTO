@@ -3,6 +3,7 @@ export const COLLECTIONS = Object.freeze({
   GARMENTS: 'prendas',
   DESIGNS: 'disenos',
   DROPS: 'drops',
+  TOPICS: 'tematicas',
   CONFIG: 'config',
   ORDERS: 'pedidos',
   TRACKING: 'seguimiento',
@@ -70,6 +71,44 @@ export const DEFAULT_STORE_CONFIG = Object.freeze({
   datosBancarios: { banco: '', tipoCuenta: '', numero: '', titular: '', cedulaRuc: '' },
   avisoEntrega: 'Se estampa para ti. Llega en 2 a 6 días hábiles según tu ciudad.',
 })
+
+/**
+ * Íconos que se pueden asignar a una temática, con su descripción para el panel.
+ * Cada clave tiene su componente de Lucide en components/ui/TopicIcon.jsx.
+ */
+export const TOPIC_ICONS = Object.freeze({
+  smile: 'Alegría',
+  laugh: 'Risa',
+  'cloud-rain': 'Tristeza',
+  'heart-crack': 'Despecho',
+  beer: 'Farra',
+  wine: 'Vino',
+  cake: 'Cumpleaños',
+  'party-popper': 'Fiesta',
+  gift: 'Regalo',
+  heart: 'Amor',
+  briefcase: 'Trabajo',
+  coffee: 'Café',
+  'gamepad-2': 'Gamer',
+  music: 'Música',
+  flame: 'Tendencia',
+  skull: 'Humor negro',
+  moon: 'Noche',
+  trophy: 'Fútbol',
+  dog: 'Mascotas',
+  sparkles: 'Especial',
+})
+
+/**
+ * Temáticas iniciales del catálogo (pills de la tienda). El ID del documento es el slug.
+ * "Farra" en lugar de "Alcohol": las plataformas de anuncios restringen la palabra.
+ */
+export const DEFAULT_TOPICS = Object.freeze([
+  { slug: 'alegria', nombre: 'Alegría', icono: 'smile', orden: 1, activa: true },
+  { slug: 'tristeza', nombre: 'Tristeza', icono: 'cloud-rain', orden: 2, activa: true },
+  { slug: 'farra', nombre: 'Farra', icono: 'beer', orden: 3, activa: true },
+  { slug: 'cumpleanos', nombre: 'Cumpleaños', icono: 'cake', orden: 4, activa: true },
+])
 
 /** Prendas iniciales de la fase 1. El ID del documento es el slug. */
 export const DEFAULT_GARMENTS = Object.freeze([

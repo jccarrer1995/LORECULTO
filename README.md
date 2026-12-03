@@ -232,6 +232,7 @@ VITE_CLOUDINARY_UPLOAD_PRESET=
 prendas/{prendaId}            Tipos de prenda y su precio
 disenos/{disenoId}            Los diseños (memes) del catálogo
 drops/{dropId}                Colecciones / temporadas
+tematicas/{slug}              Temáticas del catálogo (pills: Alegría, Farra, Cumpleaños…)
 pedidos/{pedidoId}            Pedidos completos (privado)
 seguimiento/{codigo}          Estado público mínimo de cada pedido
 clientes/{telefono}           Datos de clientes (privado)
@@ -264,6 +265,7 @@ contadores/pedidos            Correlativo para códigos LC-0001
   slug: "hoo-yaa",
   descripcion: "Para los que siempre llegan con energía.",
   dropId: "drop-enero-2027",
+  tematicaId: "farra",                  // opcional: pill del catálogo donde aparece
   prendas: ["clasica", "oversize"],     // en qué prendas se ofrece
   colores: ["negro"],                   // en qué colores se ofrece
   mockups: {                            // public_id de Cloudinary por prenda y color
@@ -280,6 +282,15 @@ contadores/pedidos            Correlativo para códigos LC-0001
 ```
 
 > **Las variantes no se guardan como documentos.** Se calculan como *prendas × colores × tallas* del diseño y de la prenda. El precio sale siempre de `prendas`.
+
+### `tematicas`
+
+```js
+// tematicas/farra
+{ nombre: "Farra", icono: "beer", orden: 3, activa: true }   // icono: clave de TOPIC_ICONS (íconos Lucide)
+```
+
+Los diseños siguen siendo memes; la temática solo los organiza. En la tienda aparece una pill por cada temática activa que tenga diseños visibles, y el enlace `loreculto.com/?tema=farra` abre el catálogo filtrado (útil para redes). Se usa "Farra" y no "Alcohol" porque las plataformas de anuncios restringen esa palabra.
 
 ### `drops`
 

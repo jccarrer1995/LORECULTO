@@ -1,4 +1,4 @@
-import { COLORS, DEFAULT_GARMENTS, DESIGN_TAGS } from './constants.js'
+import { COLORS, DEFAULT_GARMENTS, DESIGN_TAGS, TOPIC_ICONS } from './constants.js'
 import { slugify, toJsDate } from './format.js'
 import { hasMockups, pruneMockups } from './mockups.js'
 
@@ -67,6 +67,7 @@ export function validateDesign(input, garmentIds = DEFAULT_GARMENT_IDS) {
     slug: slugify(input.slug || input.nombre),
     descripcion: sanitizeText(input.descripcion, 280),
     dropId: sanitizeText(input.dropId, 80),
+    tematicaId: sanitizeText(input.tematicaId, 80),
     prendas,
     colores,
     etiquetas: pickAllowed(input.etiquetas, Object.keys(DESIGN_TAGS)),
@@ -107,6 +108,29 @@ export function validateGarment(input) {
     collectErrors([
       ['nombre', value.nombre.length < 2, 'Escribe un nombre de al menos 2 caracteres.'],
       ['precio', !(value.precio > 0 && value.precio <= 500), 'El precio debe estar entre $0.01 y $500.'],
+    ]),
+  )
+}
+
+/**
+ * Valida y normaliza una temática (pill del catálogo) antes de guardarla.
+ * @param {Record<string, any>} input  datos del formulario
+ * @returns {{ valid: boolean, errors: Record<string, string>, value: Record<string, any> }}
+ */
+export function validateTopic(input) {
+  const value = {
+    nombre: sanitizeText(input.nombre, 40),
+    slug: slugify(input.slug || input.nombre),
+    icono: Object.hasOwn(TOPIC_ICONS, input.icono) ? input.icono : '',
+    orden: toInteger(input.orden),
+    activa: Boolean(input.activa),
+  }
+
+  return result(
+    value,
+    collectErrors([
+      ['nombre', value.nombre.length < 2, 'Escribe un nombre de al menos 2 caracteres.'],
+      ['slug', !SLUG_PATTERN.test(value.slug), 'El slug solo admite letras, números y guiones.'],
     ]),
   )
 }

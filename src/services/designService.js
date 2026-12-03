@@ -20,6 +20,7 @@ import {
  * @property {string} slug
  * @property {string} descripcion
  * @property {string} dropId
+ * @property {string} tematicaId  slug de la temática, o '' si no tiene
  * @property {string[]} prendas  slugs de prendas, ej. ['clasica', 'oversize']
  * @property {string[]} colores  ej. ['negro']
  * @property {Record<string, string[]>} mockups  public_id de Cloudinary por 'prenda_color'

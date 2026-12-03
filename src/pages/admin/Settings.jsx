@@ -34,7 +34,8 @@ function StoreDefaultsCard() {
     <div className="space-y-3 rounded-2xl border border-line bg-panel p-6">
       <h2 className="font-display text-lg uppercase">Datos iniciales</h2>
       <p className="text-sm text-bone/60">
-        Crea las prendas (clásica y oversize) y la configuración de envíos con sus valores iniciales.
+        Crea las prendas (clásica y oversize), las temáticas (Alegría, Tristeza, Farra, Cumpleaños) y la
+        configuración de envíos con sus valores iniciales.
         Lo que ya exista no se modifica.
       </p>
       <Button onClick={handleClick} disabled={status === 'loading'}>

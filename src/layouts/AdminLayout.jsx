@@ -8,6 +8,7 @@ const links = [
   { to: '/admin', label: 'Resumen', end: true },
   { to: '/admin/disenos', label: 'Diseños' },
   { to: '/admin/drops', label: 'Drops' },
+  { to: '/admin/tematicas', label: 'Temáticas' },
   { to: '/admin/pedidos', label: 'Pedidos' },
   { to: '/admin/inventario', label: 'Inventario' },
   { to: '/admin/configuracion', label: 'Configuración' },

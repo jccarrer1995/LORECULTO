@@ -14,6 +14,7 @@ const toFormValues = (design) => ({
   slug: design?.slug ?? '',
   descripcion: design?.descripcion ?? '',
   dropId: design?.dropId ?? '',
+  tematicaId: design?.tematicaId ?? '',
   prendas: design?.prendas ?? [],
   colores: design?.colores ?? [],
   etiquetas: design?.etiquetas ?? [],
@@ -26,11 +27,14 @@ const toFormValues = (design) => ({
 const dropOptions = (drops) =>
   drops.map(({ id, nombre, activo }) => ({ value: id, label: activo ? nombre : `${nombre} (inactivo)` }))
 
+const topicOptions = (topics) =>
+  topics.map(({ id, nombre, activa }) => ({ value: id, label: activa ? nombre : `${nombre} (inactiva)` }))
+
 /**
  * Crear o editar un diseño. El slug (su enlace /d/:slug) solo se elige al crearlo.
- * @param {{ design: Record<string, any> | null, garments: Array<Record<string, any>>, drops: Array<Record<string, any>>, onSave: (values: Record<string, any>) => Promise<unknown>, onClose: () => void }} props
+ * @param {{ design: Record<string, any> | null, garments: Array<Record<string, any>>, drops: Array<Record<string, any>>, topics: Array<Record<string, any>>, onSave: (values: Record<string, any>) => Promise<unknown>, onClose: () => void }} props
  */
-export default function DesignForm({ design, garments, drops, onSave, onClose }) {
+export default function DesignForm({ design, garments, drops, topics, onSave, onClose }) {
   const [values, setValues] = useState(() => toFormValues(design))
   const { errors, saving, formError, submit } = useFormSubmit(onSave)
   const isNew = !design
@@ -71,6 +75,15 @@ export default function DesignForm({ design, garments, drops, onSave, onClose })
         </Field>
         <Field id="design-drop" label="Drop" error={errors.dropId}>
           <SelectInput id="design-drop" options={dropOptions(drops)} value={values.dropId} onChange={set('dropId')} />
+        </Field>
+        <Field id="design-tematica" label="Temática" hint="La pill del catálogo donde aparece. Opcional.">
+          <SelectInput
+            id="design-tematica"
+            options={topicOptions(topics)}
+            value={values.tematicaId}
+            onChange={set('tematicaId')}
+            placeholder="Sin temática"
+          />
         </Field>
         <Field id="design-arte" label="Arte de impresión" hint="public_id en loreculto/artes (se sube desde la consola de Cloudinary).">
           <TextInput id="design-arte" value={values.arteImpresion} onChange={set('arteImpresion')} placeholder="loreculto/artes/hoo-yaa-v1" />

@@ -33,15 +33,16 @@ function MoveButtons({ index, total, onMove }) {
   )
 }
 
-function DesignRow({ design, dropName, actions }) {
+function DesignRow({ design, dropName, topicName, actions }) {
   const firstMockup = getFirstMockup(design)
+  const details = [dropName ?? 'Sin drop', topicName ?? 'Sin temática'].join(' · ')
 
   return (
     <li className="flex flex-wrap items-center gap-4 p-4">
       <Thumbnail publicId={firstMockup} />
       <div className="min-w-40 flex-1">
         <p className="font-semibold">{design.nombre}</p>
-        <p className="text-xs text-bone/50">{dropName ?? 'Sin drop'}</p>
+        <p className="text-xs text-bone/50">{details}</p>
         <p className="mt-1 flex flex-wrap gap-1">
           {design.etiquetas?.map((tag) => (
             <TagBadge key={tag} tag={tag} />
@@ -65,9 +66,9 @@ function DesignRow({ design, dropName, actions }) {
 
 /**
  * Diseños en el orden del catálogo, con visibilidad, orden y edición.
- * @param {{ designs: Array<Record<string, any>>, dropNames: Record<string, string>, onToggle: (id: string, visible: boolean) => void, onMove: (index: number, direction: number) => void, onEdit: (design: Record<string, any>) => void }} props
+ * @param {{ designs: Array<Record<string, any>>, dropNames: Record<string, string>, topicNames: Record<string, string>, onToggle: (id: string, visible: boolean) => void, onMove: (index: number, direction: number) => void, onEdit: (design: Record<string, any>) => void }} props
  */
-export default function DesignList({ designs, dropNames, onToggle, onMove, onEdit }) {
+export default function DesignList({ designs, dropNames, topicNames, onToggle, onMove, onEdit }) {
   if (designs.length === 0) return <p className="text-bone/60">Todavía no hay diseños.</p>
 
   return (
@@ -77,6 +78,7 @@ export default function DesignList({ designs, dropNames, onToggle, onMove, onEdi
           key={design.id}
           design={design}
           dropName={dropNames[design.dropId]}
+          topicName={topicNames[design.tematicaId]}
           actions={{
             onToggle,
             onEdit,
