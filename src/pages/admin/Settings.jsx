@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import Placeholder from '../../components/Placeholder.jsx'
+import Button from '../../components/ui/Button.jsx'
 import { ensureStoreDefaults } from '../../services/configService.js'
 
 const MESSAGES = {
@@ -36,14 +37,9 @@ function StoreDefaultsCard() {
         Crea las prendas (clásica y oversize) y la configuración de envíos con sus valores iniciales.
         Lo que ya exista no se modifica.
       </p>
-      <button
-        type="button"
-        onClick={handleClick}
-        disabled={status === 'loading'}
-        className="rounded-full bg-culto px-5 py-2 text-sm font-bold text-white hover:brightness-110 disabled:opacity-60"
-      >
+      <Button onClick={handleClick} disabled={status === 'loading'}>
         Inicializar datos de la tienda
-      </button>
+      </Button>
       {message && (
         <p role="status" className={status === 'error' ? 'text-sm text-crown' : 'text-sm text-bone/70'}>
           {message}

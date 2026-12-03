@@ -4,13 +4,16 @@ const UPLOAD_PRESET = import.meta.env.VITE_CLOUDINARY_UPLOAD_PRESET
 /**
  * URL optimizada de una imagen de Cloudinary.
  * f_auto y q_auto eligen el formato (WebP/AVIF) y la calidad según el navegador.
+ * Con crop 'fill', g_auto centra el recorte en lo importante de la foto (modelo y prenda).
  * @param {string} publicId  public_id guardado en Firestore
- * @param {{ width?: number, height?: number, crop?: string }} [opts]
+ * @param {{ width?: number, height?: number, aspectRatio?: string, crop?: string }} [opts]
  */
-export function imageUrl(publicId, { width, height, crop = 'fill' } = {}) {
+export function imageUrl(publicId, { width, height, aspectRatio, crop = 'fill' } = {}) {
   const parts = ['f_auto', 'q_auto']
-  if (width || height) {
+  if (width || height || aspectRatio) {
     parts.push(`c_${crop}`)
+    if (crop === 'fill') parts.push('g_auto')
+    if (aspectRatio) parts.push(`ar_${aspectRatio}`)
     if (width) parts.push(`w_${width}`)
     if (height) parts.push(`h_${height}`)
   }

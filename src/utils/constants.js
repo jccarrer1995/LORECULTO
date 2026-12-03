@@ -24,6 +24,9 @@ export const DESIGN_TAGS = Object.freeze({
   ULTIMOS_DIAS: 'ÚLTIMOS DÍAS',
 })
 
+/** Unidades máximas de una misma variante por pedido. */
+export const MAX_QUANTITY_PER_ITEM = 10
+
 /** Máximo sugerido de diseños visibles a la vez (README, sección 5). */
 export const MAX_VISIBLE_DESIGNS = 30
 

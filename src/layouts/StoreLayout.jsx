@@ -1,10 +1,13 @@
 import { Link, NavLink, Outlet } from 'react-router'
 import BrandLogo from '../components/BrandLogo.jsx'
+import { buttonClass } from '../components/ui/buttonClass.js'
 
 const navClass = ({ isActive }) =>
   `text-xs font-semibold uppercase tracking-wide transition-colors sm:text-sm ${
     isActive ? 'text-culto-light' : 'text-bone/70 hover:text-bone'
   }`
+
+const footerLinkClass = 'hover:text-bone'
 
 export default function StoreLayout() {
   return (
@@ -18,13 +21,13 @@ export default function StoreLayout() {
             <NavLink to="/" end className={navClass}>
               Drops
             </NavLink>
+            <NavLink to="/nosotros" className={(state) => `hidden sm:inline ${navClass(state)}`}>
+              Nosotros
+            </NavLink>
             <NavLink to="/seguimiento" className={navClass}>
               Seguimiento
             </NavLink>
-            <Link
-              to="/carrito"
-              className="whitespace-nowrap rounded-full bg-culto px-3 py-2 text-sm font-bold text-white hover:brightness-110 sm:px-4"
-            >
+            <Link to="/carrito" className={buttonClass({ size: 'nav' })}>
               Carrito (0)
             </Link>
           </nav>
@@ -36,8 +39,16 @@ export default function StoreLayout() {
       </main>
 
       <footer className="border-t border-line">
-        <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-8 text-sm text-bone/50 sm:flex-row sm:justify-between">
-          <p>© {new Date().getFullYear()} LORECULTO. Hecho en Ecuador.</p>
+        <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-8 text-sm text-bone/50 sm:flex-row sm:items-center sm:justify-between">
+          <p>© {new Date().getFullYear()} LoreCulto. Hecho en Ecuador.</p>
+          <nav aria-label="Enlaces del pie de página" className="flex flex-wrap gap-x-6 gap-y-2">
+            <Link to="/nosotros" className={footerLinkClass}>
+              Nosotros
+            </Link>
+            <Link to="/seguimiento" className={footerLinkClass}>
+              Seguimiento de pedido
+            </Link>
+          </nav>
           <p>Se estampa bajo pedido · Envíos a todo el país</p>
         </div>
       </footer>

@@ -1,4 +1,4 @@
-import { collection, doc, getDoc, getDocs, orderBy, query, updateDoc, where } from 'firebase/firestore'
+import { collection, doc, getDoc, getDocs, orderBy, query, updateDoc, where, writeBatch } from 'firebase/firestore'
 import { db } from '../lib/firebase.js'
 import { COLLECTIONS } from '../utils/constants.js'
 import { validateDesign } from '../utils/validation.js'
@@ -92,6 +92,21 @@ export async function createDesign(input, garmentIds) {
 export async function updateDesign(id, input, garmentIds) {
   const changes = withoutSlug(assertValid(validateDesign({ ...input, slug: id }, garmentIds)))
   await updateDoc(doc(db, COLLECTIONS.DESIGNS, id), withTimestamps(changes))
+}
+
+/**
+ * Intercambia la posición de dos diseños vecinos en el catálogo, en una sola escritura.
+ * @param {Design} upper  el que está más arriba
+ * @param {Design} lower  el que está más abajo
+ * @returns {Promise<void>}
+ */
+export async function swapDesignOrder(upper, lower) {
+  // Si comparten orden, el de arriba baja un puesto para que el cambio se note.
+  const upperOrder = upper.orden === lower.orden ? lower.orden + 1 : lower.orden
+  const batch = writeBatch(db)
+  batch.update(doc(db, COLLECTIONS.DESIGNS, upper.id), withTimestamps({ orden: upperOrder }))
+  batch.update(doc(db, COLLECTIONS.DESIGNS, lower.id), withTimestamps({ orden: upper.orden }))
+  await batch.commit()
 }
 
 /**

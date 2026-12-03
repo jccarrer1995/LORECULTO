@@ -1,5 +1,6 @@
 import { COLORS, DEFAULT_GARMENTS, DESIGN_TAGS } from './constants.js'
-import { slugify } from './format.js'
+import { slugify, toJsDate } from './format.js'
+import { hasMockups, pruneMockups } from './mockups.js'
 
 /** Error lanzado por los servicios cuando los datos no pasan la validación. */
 export class ValidationError extends Error {
@@ -34,9 +35,15 @@ const pickAllowed = (values, allowed) => [...new Set(values ?? [])].filter((v) =
 
 const toInteger = (value) => (Number.isFinite(Number(value)) ? Math.trunc(Number(value)) : 0)
 
+const DATE_INPUT = /^(\d{4})-(\d{2})-(\d{2})$/
+
+/** Acepta Date, Timestamp o 'YYYY-MM-DD' (interpretado en hora local, no UTC). */
 const toDateOrNull = (value) => {
   if (!value) return null
-  const date = value instanceof Date ? value : new Date(value)
+  const match = typeof value === 'string' ? DATE_INPUT.exec(value) : null
+  const date = match
+    ? new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]))
+    : (toJsDate(value) ?? new Date(value))
   return Number.isNaN(date.getTime()) ? null : date
 }
 
@@ -53,20 +60,21 @@ const result = (value, errors) => ({ valid: Object.keys(errors).length === 0, er
  * @returns {{ valid: boolean, errors: Record<string, string>, value: Record<string, any> }}
  */
 export function validateDesign(input, garmentIds = DEFAULT_GARMENT_IDS) {
+  const prendas = pickAllowed(input.prendas, garmentIds)
+  const colores = pickAllowed(input.colores, Object.keys(COLORS))
   const value = {
     nombre: sanitizeText(input.nombre, 80),
     slug: slugify(input.slug || input.nombre),
     descripcion: sanitizeText(input.descripcion, 280),
     dropId: sanitizeText(input.dropId, 80),
-    prendas: pickAllowed(input.prendas, garmentIds),
-    colores: pickAllowed(input.colores, Object.keys(COLORS)),
+    prendas,
+    colores,
     etiquetas: pickAllowed(input.etiquetas, Object.keys(DESIGN_TAGS)),
-    mockups: input.mockups ?? {},
+    mockups: pruneMockups(input.mockups, prendas, colores),
     arteImpresion: sanitizeText(input.arteImpresion, 200),
     visible: Boolean(input.visible),
     orden: toInteger(input.orden),
   }
-  const hasMockups = Object.values(value.mockups).some((ids) => ids?.length > 0)
 
   return result(
     value,
@@ -76,7 +84,7 @@ export function validateDesign(input, garmentIds = DEFAULT_GARMENT_IDS) {
       ['dropId', !value.dropId, 'Elige el drop al que pertenece.'],
       ['prendas', value.prendas.length === 0, 'Elige al menos una prenda.'],
       ['colores', value.colores.length === 0, 'Elige al menos un color.'],
-      ['mockups', value.visible && !hasMockups, 'Un diseño visible necesita al menos un mockup.'],
+      ['mockups', value.visible && !hasMockups(value),'Un diseño visible necesita al menos un mockup.'],
     ]),
   )
 }

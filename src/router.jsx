@@ -1,5 +1,6 @@
 import { createBrowserRouter } from 'react-router'
 import StoreLayout from './layouts/StoreLayout.jsx'
+import About from './pages/store/About.jsx'
 import Home from './pages/store/Home.jsx'
 import Design from './pages/store/Design.jsx'
 import Cart from './pages/store/Cart.jsx'
@@ -20,6 +21,7 @@ export const router = createBrowserRouter([
       { path: 'carrito', Component: Cart },
       { path: 'checkout', Component: Checkout },
       { path: 'seguimiento', Component: Tracking },
+      { path: 'nosotros', Component: About },
       { path: '*', Component: NotFound },
     ],
   },

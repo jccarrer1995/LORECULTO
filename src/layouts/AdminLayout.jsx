@@ -1,5 +1,6 @@
 import { NavLink, Outlet } from 'react-router'
 import BrandLogo from '../components/BrandLogo.jsx'
+import Button from '../components/ui/Button.jsx'
 import { logOut, signInWithGoogle, useAdminSession } from '../lib/auth.js'
 
 const links = [
@@ -23,8 +24,6 @@ function Screen({ children }) {
   )
 }
 
-const button = 'w-full rounded-full bg-culto px-4 py-3 font-bold text-white hover:brightness-110'
-
 export default function AdminLayout() {
   const { status, user } = useAdminSession()
 
@@ -35,9 +34,9 @@ export default function AdminLayout() {
   if (status === 'signedOut') {
     return (
       <Screen>
-        <button type="button" className={button} onClick={() => signInWithGoogle().catch(console.error)}>
+        <Button size="lg" className="w-full" onClick={() => signInWithGoogle().catch(console.error)}>
           Entrar con Google
-        </button>
+        </Button>
       </Screen>
     )
   }
@@ -48,9 +47,9 @@ export default function AdminLayout() {
         <p className="text-bone/70">
           <span className="font-semibold text-bone">{user.email}</span> no tiene acceso al panel.
         </p>
-        <button type="button" className={button} onClick={logOut}>
+        <Button size="lg" className="w-full" onClick={logOut}>
           Cambiar de cuenta
-        </button>
+        </Button>
       </Screen>
     )
   }
