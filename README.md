@@ -435,7 +435,7 @@ Hay dos tipos de imagen por diseño:
 - [ ] Inventario base en el panel, con descuento automático
 - [x] Métricas básicas en el panel
 - [ ] Ritmo de 2 a 4 diseños nuevos por semana hasta llegar a ~30
-- [ ] Vista previa al compartir cada diseño en WhatsApp e Instagram
+- [x] Vista previa al compartir cada diseño en WhatsApp e Instagram
 - [ ] Ajustes según los primeros pedidos (tallas, tiempos, envíos)
 
 ### Fase 3: automatización y escalado (febrero 2027 en adelante)
@@ -467,7 +467,7 @@ Hay dos tipos de imagen por diseño:
 | Precio camiseta clásica | $20.00 / $25.00 | Por definir |
 | Precio camiseta oversize | $25.00 / $28.00 | Por definir |
 | Envío Guayaquil | $3.00 fijo / $3.50 según sector | Por definir |
-| Vista previa al compartir (SPA con Vite) | Prerender por diseño en el build / Cloud Function que sirva las etiquetas Open Graph | Por definir (fase 2) |
+| Vista previa al compartir (SPA con Vite) | Prerender por diseño en el build / Cloud Function que sirva las etiquetas Open Graph | Prerender en el build (`scripts/prerender-previews.mjs`) |
 | Proveedor de camisetas lisas | — | Por definir |
 | Técnica de estampado | DTF / vinil / serigrafía | Por definir |
 | Política de cambios por talla | Sin cambios por talla ni por arrepentimiento; reposición sin costo por defecto o error (/cambios) | Definido |
@@ -483,8 +483,11 @@ Requisitos: Node 20 o superior.
 npm install
 cp .env.example .env.local   # y completar los valores de Firebase y Cloudinary
 npm run dev                  # http://localhost:5173
-npm run build                # genera dist/ para Firebase Hosting
+npm run build                # genera dist/ y la vista previa al compartir de cada diseño
+npm run publicar             # build + deploy a Firebase Hosting
 ```
+
+WhatsApp no ejecuta JavaScript: para que un enlace /d/{slug} muestre la foto, el nombre y el precio del diseño, el build crea `dist/d/{slug}.html` con sus etiquetas Open Graph (Hosting los sirve con `cleanUrls`). Un diseño publicado desde el panel tiene su vista previa propia después del siguiente `npm run publicar`; mientras tanto muestra la general.
 
 ### Estructura
 
@@ -497,6 +500,7 @@ src/
   layouts/                  StoreLayout (tienda) y AdminLayout (panel con login)
   pages/store/              Portada, ficha, carrito, checkout, seguimiento, 404
   pages/admin/              Resumen, diseños, drops, pedidos, inventario, configuración
+scripts/                    Vista previa al compartir de cada diseño (se ejecuta en el build)
 firestore.rules             Reglas de seguridad
 firebase.json, .firebaserc  Hosting (SPA) y Firestore del proyecto loreculto-prd
 ```
