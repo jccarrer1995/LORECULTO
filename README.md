@@ -424,7 +424,7 @@ Hay dos tipos de imagen por diseño:
 - [ ] Panel: pedidos por estado y hoja de producción
 - [ ] Reglas de seguridad de Firestore
 - [ ] Carga de los primeros 8 a 12 diseños con sus mockups
-- [ ] Páginas: tabla de tallas, envíos, preguntas frecuentes, políticas de cambio y privacidad
+- [x] Páginas: tabla de tallas, envíos, preguntas frecuentes, políticas de cambio y privacidad
 - [ ] Prueba interna completa: pedido, pago, producción y entrega real
 
 ### Fase 2: salida a producción (enero 2027)
@@ -470,7 +470,7 @@ Hay dos tipos de imagen por diseño:
 | Vista previa al compartir (SPA con Vite) | Prerender por diseño en el build / Cloud Function que sirva las etiquetas Open Graph | Por definir (fase 2) |
 | Proveedor de camisetas lisas | — | Por definir |
 | Técnica de estampado | DTF / vinil / serigrafía | Por definir |
-| Política de cambios por talla | — | Por definir |
+| Política de cambios por talla | Sin cambios por talla ni por arrepentimiento; reposición sin costo por defecto o error (/cambios) | Definido |
 | Cuenta bancaria del negocio y RUC (RIMPE) | — | Por definir |
 
 ---

@@ -9,6 +9,9 @@ export const COLLECTIONS = Object.freeze({
   TRACKING: 'seguimiento',
 })
 
+/** Correo público de la tienda (privacidad y contacto). El canal preferido es WhatsApp. */
+export const STORE_EMAIL = 'lorecultostore@gmail.com'
+
 /** ID del documento de configuración general dentro de `config`. */
 export const STORE_CONFIG_ID = 'tienda'
 

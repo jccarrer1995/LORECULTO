@@ -1,3 +1,4 @@
+import { Link } from 'react-router'
 import { COLORS, MAX_QUANTITY_PER_ITEM } from '../../utils/constants.js'
 import { formatUSD } from '../../utils/format.js'
 import AddToCart from './AddToCart.jsx'
@@ -34,7 +35,13 @@ export default function PurchasePanel({ design, selection, deliveryNotice }) {
       {garment?.descripcion && <p className="-mt-4 text-sm text-bone/50">{garment.descripcion}</p>}
       <OptionGroup label="Color" options={toOptions(colors, COLORS)} value={color} onChange={(value) => select('color', value)} />
       <OptionGroup label="Talla" options={toOptions(sizes)} value={size} onChange={(value) => select('size', value)} />
-      <p className="-mt-4 text-xs text-bone/50">Corte unisex. ¿Necesitas XS o XXL? Pídela por WhatsApp.</p>
+      <p className="-mt-4 text-xs text-bone/50">
+        Corte unisex.{' '}
+        <Link to="/tallas" className="text-culto-light underline hover:text-bone">
+          Ver tabla de tallas
+        </Link>
+        . ¿Necesitas XS o XXL? Pídela por WhatsApp.
+      </p>
       <QuantityStepper
         label="Cantidad"
         value={quantity}

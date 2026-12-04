@@ -7,6 +7,11 @@ import Cart from './pages/store/Cart.jsx'
 import Checkout from './pages/store/Checkout.jsx'
 import Tracking from './pages/store/Tracking.jsx'
 import NotFound from './pages/store/NotFound.jsx'
+import SizeGuide from './pages/store/SizeGuide.jsx'
+import Shipping from './pages/store/Shipping.jsx'
+import Faq from './pages/store/Faq.jsx'
+import Exchanges from './pages/store/Exchanges.jsx'
+import Privacy from './pages/store/Privacy.jsx'
 
 // El panel se carga aparte (lazy), así la tienda no descarga el código de administración.
 const admin = (load) => async () => ({ Component: (await load()).default })
@@ -22,6 +27,11 @@ export const router = createBrowserRouter([
       { path: 'checkout', Component: Checkout },
       { path: 'seguimiento', Component: Tracking },
       { path: 'nosotros', Component: About },
+      { path: 'tallas', Component: SizeGuide },
+      { path: 'envios', Component: Shipping },
+      { path: 'preguntas', Component: Faq },
+      { path: 'cambios', Component: Exchanges },
+      { path: 'privacidad', Component: Privacy },
       { path: '*', Component: NotFound },
     ],
   },

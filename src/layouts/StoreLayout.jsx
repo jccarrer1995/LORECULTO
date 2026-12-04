@@ -11,7 +11,26 @@ const navClass = ({ isActive }) =>
 
 const desktopOnlyNavClass = (state) => `hidden sm:inline ${navClass(state)}`
 
-const footerLinkClass = 'hover:text-bone'
+/** Enlaces del pie de página, en dos grupos. */
+const FOOTER_GROUPS = [
+  {
+    title: 'Ayuda',
+    links: [
+      { to: '/seguimiento', label: 'Seguimiento de pedido' },
+      { to: '/tallas', label: 'Tabla de tallas' },
+      { to: '/envios', label: 'Envíos' },
+      { to: '/preguntas', label: 'Preguntas frecuentes' },
+    ],
+  },
+  {
+    title: 'LoreCulto',
+    links: [
+      { to: '/nosotros', label: 'Nosotros' },
+      { to: '/cambios', label: 'Cambios y devoluciones' },
+      { to: '/privacidad', label: 'Privacidad' },
+    ],
+  },
+]
 
 export default function StoreLayout() {
   return (
@@ -44,17 +63,26 @@ export default function StoreLayout() {
         </main>
 
         <footer className="border-t border-line">
-          <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-8 text-sm text-bone/50 sm:flex-row sm:items-center sm:justify-between">
-            <p>© {new Date().getFullYear()} LoreCulto. Hecho en Ecuador.</p>
-            <nav aria-label="Enlaces del pie de página" className="flex flex-wrap gap-x-6 gap-y-2">
-              <Link to="/nosotros" className={footerLinkClass}>
-                Nosotros
-              </Link>
-              <Link to="/seguimiento" className={footerLinkClass}>
-                Seguimiento de pedido
-              </Link>
-            </nav>
-            <p>Se estampa bajo pedido · Envíos a todo el país</p>
+          <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 text-sm text-bone/50 sm:grid-cols-[2fr_1fr_1fr]">
+            <div className="space-y-2">
+              <p className="font-display text-base uppercase text-bone">LoreCulto</p>
+              <p>Se estampa bajo pedido · Envíos a todo el país</p>
+              <p>© {new Date().getFullYear()} LoreCulto. Hecho en Ecuador.</p>
+            </div>
+            {FOOTER_GROUPS.map(({ title, links }) => (
+              <nav key={title} aria-label={title} className="space-y-2">
+                <p className="font-bold text-bone">{title}</p>
+                <ul className="space-y-1">
+                  {links.map(({ to, label }) => (
+                    <li key={to}>
+                      <Link to={to} className="hover:text-bone">
+                        {label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            ))}
           </div>
         </footer>
       </div>
