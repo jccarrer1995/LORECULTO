@@ -1,7 +1,12 @@
 import { doc, getDoc, setDoc, writeBatch } from 'firebase/firestore/lite'
 import { db } from '../lib/firebase.js'
 import { COLLECTIONS, DEFAULT_GARMENTS, DEFAULT_STORE_CONFIG, DEFAULT_TOPICS, STORE_CONFIG_ID } from '../utils/constants.js'
-import { validateStoreContact } from '../utils/orderValidation.js'
+import {
+  validateBankDetails,
+  validateDeliveryNotice,
+  validateShippingRates,
+  validateStoreContact,
+} from '../utils/settingsValidation.js'
 import { assertValid, withTimestamps } from './shared.js'
 
 /**
@@ -29,24 +34,52 @@ export async function getStoreConfig() {
 }
 
 /**
- * Guarda cambios parciales de la configuración (panel).
+ * Guarda cambios parciales de la configuración (panel). Fusiona con lo que ya existe.
  * @param {Partial<StoreConfig>} changes  datos ya validados por el formulario
  * @returns {Promise<void>}
  */
-export async function updateStoreConfig(changes) {
+async function updateStoreConfig(changes) {
   await setDoc(storeConfigRef, withTimestamps(changes), { merge: true })
 }
 
 /**
  * Guarda el WhatsApp de la tienda, que recibe los pedidos. Acepta el formato local (0991234567).
  * @param {{ whatsapp: string }} input
- * @returns {Promise<string>} el número guardado, en formato internacional (593991234567)
+ * @returns {Promise<void>}
  * @throws {import('../utils/validation.js').ValidationError} si el número no es válido
  */
 export async function updateStoreContact(input) {
-  const { whatsapp } = assertValid(validateStoreContact(input))
-  await updateStoreConfig({ whatsapp })
-  return whatsapp
+  await updateStoreConfig(assertValid(validateStoreContact(input)))
+}
+
+/**
+ * Guarda las tarifas de envío por zona y el monto del envío gratis. El carrito las usa al instante.
+ * @param {{ guayaquil: number | string, nacional: number | string, especial: number | string, gratisDesde: number | string }} input
+ * @returns {Promise<void>}
+ * @throws {import('../utils/validation.js').ValidationError}
+ */
+export async function updateShippingRates(input) {
+  await updateStoreConfig({ envio: assertValid(validateShippingRates(input)) })
+}
+
+/**
+ * Guarda la cuenta bancaria para pagos por transferencia. Es pública: el cliente la necesita para pagar.
+ * @param {{ banco: string, tipoCuenta: string, numero: string, titular: string, cedulaRuc: string }} input
+ * @returns {Promise<void>}
+ * @throws {import('../utils/validation.js').ValidationError}
+ */
+export async function updateBankDetails(input) {
+  await updateStoreConfig({ datosBancarios: assertValid(validateBankDetails(input)) })
+}
+
+/**
+ * Guarda el aviso de tiempo de entrega de las fichas de diseño.
+ * @param {{ avisoEntrega: string }} input
+ * @returns {Promise<void>}
+ * @throws {import('../utils/validation.js').ValidationError}
+ */
+export async function updateDeliveryNotice(input) {
+  await updateStoreConfig(assertValid(validateDeliveryNotice(input)))
 }
 
 /**

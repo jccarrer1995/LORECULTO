@@ -1,7 +1,6 @@
 import { getSubtotal, roundMoney } from './cart.js'
 import { COLORS, MAX_CART_LINES, MAX_QUANTITY_PER_ITEM, ORDER_CHANNELS, SHIPPING_ZONES } from './constants.js'
 import { getShippingCost } from './shipping.js'
-import { normalizeWhatsAppNumber } from './whatsapp.js'
 import { collectErrors, sanitizeText, validationResult } from './validation.js'
 
 const isValidQuantity = (quantity) => Number.isInteger(quantity) && quantity >= 1 && quantity <= MAX_QUANTITY_PER_ITEM
@@ -89,18 +88,5 @@ export function validateShipment(input) {
   return validationResult(
     value,
     collectErrors([['courier', value.courier.length < 2, 'Indica quién lleva el pedido (courier o motorizado).']]),
-  )
-}
-
-/**
- * Valida el número de WhatsApp de la tienda (panel, Configuración).
- * @param {{ whatsapp: string }} input
- * @returns {{ valid: boolean, errors: Record<string, string>, value: { whatsapp: string } }}
- */
-export function validateStoreContact({ whatsapp }) {
-  const value = { whatsapp: normalizeWhatsAppNumber(whatsapp) }
-  return validationResult(
-    value,
-    collectErrors([['whatsapp', !value.whatsapp, 'Escribe un celular válido, por ejemplo 0991234567.']]),
   )
 }

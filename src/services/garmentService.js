@@ -30,9 +30,9 @@ export async function getGarments({ onlyActive = false } = {}) {
 }
 
 /**
- * Actualiza nombre, descripción, precio o estado de una prenda (panel).
+ * Actualiza nombre, descripción, precio, estado y tabla de medidas de una prenda (panel).
  * @param {string} id
- * @param {{ nombre: string, descripcion: string, precio: number, activa: boolean }} input
+ * @param {{ nombre: string, descripcion: string, precio: number | string, activa: boolean, tablaMedidas: Record<string, { ancho: number | string, largo: number | string }> }} input
  * @returns {Promise<void>}
  * @throws {import('../utils/validation.js').ValidationError}
  */

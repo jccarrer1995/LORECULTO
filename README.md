@@ -181,7 +181,7 @@ Ruta privada `/admin`, con acceso **solo para Juan y Sergio** (Firebase Auth y l
 
 ### Configuración
 
-- Precios por prenda, tarifas de envío, umbral de envío gratis, número de WhatsApp y datos bancarios para transferencia.
+- Precios, descripción, visibilidad y medidas por talla de cada prenda; tarifas de envío, umbral de envío gratis, número de WhatsApp, datos bancarios para transferencia y aviso de entrega.
 
 ### Métricas básicas
 

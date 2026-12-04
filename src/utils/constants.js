@@ -82,6 +82,12 @@ export const DEFAULT_SHIPPING_RATES = Object.freeze({
   gratisDesde: 40,
 })
 
+/** Tipos de cuenta bancaria para recibir transferencias. */
+export const BANK_ACCOUNT_TYPES = Object.freeze({
+  ahorros: 'Ahorros',
+  corriente: 'Corriente',
+})
+
 export const DEFAULT_STORE_CONFIG = Object.freeze({
   whatsapp: '',
   envio: DEFAULT_SHIPPING_RATES,

@@ -4,6 +4,7 @@ import { formatUSD } from './format.js'
 const ECUADOR_PREFIX = '593'
 const LOCAL_MOBILE = /^0(9\d{8})$/
 const INTERNATIONAL = /^\d{10,15}$/
+const ECUADOR_MOBILE = /^5939\d{8}$/
 
 /**
  * Deja un número de WhatsApp en formato internacional sin signos, como lo pide wa.me.
@@ -17,6 +18,15 @@ export function normalizeWhatsAppNumber(value) {
   if (local) return `${ECUADOR_PREFIX}${local[1]}`
   return INTERNATIONAL.test(digits) ? digits : ''
 }
+
+/**
+ * Muestra un número guardado como lo escribe la gente en Ecuador: "593991234567" → "0991234567".
+ * Los números de otros países quedan igual.
+ * @param {string} number  número normalizado
+ * @returns {string}
+ */
+export const toLocalWhatsAppNumber = (number) =>
+  ECUADOR_MOBILE.test(number ?? '') ? `0${number.slice(ECUADOR_PREFIX.length)}` : (number ?? '')
 
 /**
  * Enlace que abre un chat de WhatsApp con el mensaje ya escrito.

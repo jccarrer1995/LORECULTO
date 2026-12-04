@@ -1,4 +1,4 @@
-import { COLORS, DEFAULT_GARMENTS, DESIGN_TAGS, TOPIC_ICONS } from './constants.js'
+import { COLORS, DEFAULT_GARMENTS, DESIGN_TAGS, SIZES, TOPIC_ICONS } from './constants.js'
 import { slugify, toJsDate } from './format.js'
 import { hasMockups, pruneMockups } from './mockups.js'
 
@@ -32,6 +32,13 @@ export function sanitizeText(value, maxLength = 200) {
 
 /** Deja solo los valores permitidos, sin repetidos. */
 const pickAllowed = (values, allowed) => [...new Set(values ?? [])].filter((v) => allowed.includes(v))
+
+/**
+ * Monto en USD redondeado a centavos. Un campo vacío da NaN, para que no pase como $0.
+ * @param {unknown} value
+ * @returns {number}
+ */
+export const toMoney = (value) => (value === '' || value == null ? Number.NaN : Math.round(Number(value) * 100) / 100)
 
 const toInteger = (value) => (Number.isFinite(Number(value)) ? Math.trunc(Number(value)) : 0)
 
@@ -90,8 +97,25 @@ export function validateDesign(input, garmentIds = DEFAULT_GARMENT_IDS) {
   )
 }
 
+/** Medida en cm con un decimal; 0 si el campo está vacío. */
+const toMeasure = (value) => {
+  const measure = Math.round(Number(value) * 10) / 10
+  return Number.isFinite(measure) && measure > 0 ? measure : 0
+}
+
+const isValidMeasure = (measure) => measure >= 20 && measure <= 150
+const isCompleteMeasure = ({ ancho, largo }) => isValidMeasure(ancho) && isValidMeasure(largo)
+
+/** Tabla de medidas por talla. Las tallas sin ningún dato se omiten. */
+const toMeasures = (table = {}) =>
+  Object.fromEntries(
+    SIZES.map((size) => [size, { ancho: toMeasure(table?.[size]?.ancho), largo: toMeasure(table?.[size]?.largo) }]).filter(
+      ([, { ancho, largo }]) => ancho || largo,
+    ),
+  )
+
 /**
- * Valida los campos editables de una prenda.
+ * Valida los campos editables de una prenda, incluida su tabla de medidas.
  * @param {Record<string, any>} input  datos del formulario
  * @returns {{ valid: boolean, errors: Record<string, string>, value: Record<string, any> }}
  */
@@ -99,8 +123,9 @@ export function validateGarment(input) {
   const value = {
     nombre: sanitizeText(input.nombre, 60),
     descripcion: sanitizeText(input.descripcion, 160),
-    precio: Math.round(Number(input.precio) * 100) / 100,
+    precio: toMoney(input.precio),
     activa: Boolean(input.activa),
+    tablaMedidas: toMeasures(input.tablaMedidas),
   }
 
   return result(
@@ -108,6 +133,7 @@ export function validateGarment(input) {
     collectErrors([
       ['nombre', value.nombre.length < 2, 'Escribe un nombre de al menos 2 caracteres.'],
       ['precio', !(value.precio > 0 && value.precio <= 500), 'El precio debe estar entre $0.01 y $500.'],
+      ['tablaMedidas', !Object.values(value.tablaMedidas).every(isCompleteMeasure), 'Completa ancho y largo de cada talla, entre 20 y 150 cm.'],
     ]),
   )
 }

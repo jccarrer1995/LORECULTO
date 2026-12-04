@@ -1,61 +1,41 @@
-import { useState } from 'react'
-import Placeholder from '../../components/Placeholder.jsx'
+import BankSettings from '../../components/admin/BankSettings.jsx'
+import DeliveryNoticeSettings from '../../components/admin/DeliveryNoticeSettings.jsx'
+import GarmentSettings from '../../components/admin/GarmentSettings.jsx'
+import PageHeader from '../../components/admin/PageHeader.jsx'
+import ShippingSettings from '../../components/admin/ShippingSettings.jsx'
+import StoreDefaultsCard from '../../components/admin/StoreDefaultsCard.jsx'
 import WhatsAppSettings from '../../components/admin/WhatsAppSettings.jsx'
-import Button from '../../components/ui/Button.jsx'
-import { ensureStoreDefaults } from '../../services/configService.js'
+import AsyncStatus from '../../components/ui/AsyncStatus.jsx'
+import { useAsyncData } from '../../hooks/useAsyncData.js'
+import { getStoreConfig } from '../../services/configService.js'
 
-const MESSAGES = {
-  idle: '',
-  loading: 'Revisando la base de datos…',
-  error: 'No se pudo inicializar. Revisa tu conexión y que tu cuenta sea administradora.',
-}
-
-const createdMessage = (count) =>
-  count === 0
-    ? 'Todo estaba listo: no hubo que crear nada.'
-    : `Listo: se crearon ${count} documento${count === 1 ? '' : 's'}.`
-
-function StoreDefaultsCard() {
-  const [status, setStatus] = useState('idle')
-  const [message, setMessage] = useState(MESSAGES.idle)
-
-  const handleClick = async () => {
-    setStatus('loading')
-    setMessage(MESSAGES.loading)
-    try {
-      setMessage(createdMessage(await ensureStoreDefaults()))
-      setStatus('done')
-    } catch {
-      setMessage(MESSAGES.error)
-      setStatus('error')
-    }
-  }
-
-  return (
-    <div className="space-y-3 rounded-2xl border border-line bg-panel p-6">
-      <h2 className="font-display text-lg uppercase">Datos iniciales</h2>
-      <p className="text-sm text-bone/60">
-        Crea las prendas (clásica y oversize), las temáticas (Alegría, Tristeza, Farra, Cumpleaños) y la
-        configuración de envíos con sus valores iniciales.
-        Lo que ya exista no se modifica.
-      </p>
-      <Button onClick={handleClick} disabled={status === 'loading'}>
-        Inicializar datos de la tienda
-      </Button>
-      {message && (
-        <p role="status" className={status === 'error' ? 'text-sm text-crown' : 'text-sm text-bone/70'}>
-          {message}
-        </p>
-      )}
-    </div>
-  )
-}
+const STORE_CARDS = Object.entries({
+  envios: ShippingSettings,
+  whatsapp: WhatsAppSettings,
+  banco: BankSettings,
+  aviso: DeliveryNoticeSettings,
+})
 
 export default function Settings() {
+  const { data, ready, loading, error, reload, mutate } = useAsyncData('admin:store-config', getStoreConfig)
+
   return (
-    <div className="space-y-6">
-      <Placeholder title="Configuración">Precios, tarifas de envío y datos bancarios.</Placeholder>
-      <WhatsAppSettings />
+    <div className="space-y-10">
+      <PageHeader title="Configuración" description="Precios, envíos, contacto y datos de pago de la tienda." />
+
+      <GarmentSettings />
+
+      <section className="space-y-4">
+        <h2 className="font-display text-xl uppercase">Tienda</h2>
+        <AsyncStatus loading={loading} error={error} onRetry={reload} hasData={ready}>
+          <div className="grid gap-6 lg:grid-cols-2">
+            {STORE_CARDS.map(([key, Card]) => (
+              <Card key={key} config={data} mutate={mutate} />
+            ))}
+          </div>
+        </AsyncStatus>
+      </section>
+
       <StoreDefaultsCard />
     </div>
   )
