@@ -433,7 +433,7 @@ Hay dos tipos de imagen por diseño:
 
 - [ ] Lanzamiento coordinado con contenido en TikTok e Instagram
 - [ ] Inventario base en el panel, con descuento automático
-- [ ] Métricas básicas en el panel
+- [x] Métricas básicas en el panel
 - [ ] Ritmo de 2 a 4 diseños nuevos por semana hasta llegar a ~30
 - [ ] Vista previa al compartir cada diseño en WhatsApp e Instagram
 - [ ] Ajustes según los primeros pedidos (tallas, tiempos, envíos)
