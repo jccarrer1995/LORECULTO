@@ -160,3 +160,5 @@ export function validateDrop(input) {
     ]),
   )
 }
+
+export { collectErrors, result as validationResult }

@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import Placeholder from '../../components/Placeholder.jsx'
+import WhatsAppSettings from '../../components/admin/WhatsAppSettings.jsx'
 import Button from '../../components/ui/Button.jsx'
 import { ensureStoreDefaults } from '../../services/configService.js'
 
@@ -53,7 +54,8 @@ function StoreDefaultsCard() {
 export default function Settings() {
   return (
     <div className="space-y-6">
-      <Placeholder title="Configuración">Precios, tarifas de envío, WhatsApp y datos bancarios.</Placeholder>
+      <Placeholder title="Configuración">Precios, tarifas de envío y datos bancarios.</Placeholder>
+      <WhatsAppSettings />
       <StoreDefaultsCard />
     </div>
   )

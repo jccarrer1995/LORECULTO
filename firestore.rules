@@ -54,12 +54,21 @@ service cloud.firestore {
       allow list, write: if isAdmin();
     }
 
-    // Pedidos: el público solo puede crear uno nuevo en estado pendiente.
+    // Pedidos: el público solo puede crear uno nuevo en estado pendiente, con el código como ID.
+    // No puede leerlo ni editarlo después. El pago se valida a mano en el panel antes de producir.
     match /pedidos/{id} {
-      allow create: if request.resource.data.estado == 'pendiente_pago'
+      allow create: if request.resource.data.keys().hasOnly(
+          ['codigo', 'canal', 'estado', 'items', 'subtotal', 'zonaEnvio', 'costoEnvio', 'total', 'creadoEn'])
+        && request.resource.data.codigo == id
+        && request.resource.data.estado == 'pendiente_pago'
+        && request.resource.data.canal in ['whatsapp', 'web']
+        && request.resource.data.zonaEnvio in ['guayaquil', 'nacional', 'especial']
         && request.resource.data.items is list
         && request.resource.data.items.size() > 0
-        && request.resource.data.items.size() <= 20;
+        && request.resource.data.items.size() <= 20
+        && request.resource.data.total is number
+        && request.resource.data.total > 0
+        && request.resource.data.creadoEn == request.time;
       allow read, update, delete: if isAdmin();
     }
 

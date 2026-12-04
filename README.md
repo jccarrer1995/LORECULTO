@@ -128,12 +128,12 @@ Redes (TikTok / IG)  →  Catálogo / Drops  →  Ficha del diseño  →  Carrit
 4. **Carrito.** Resumen con subtotal, costo de envío según la zona y el aviso *"Te faltan $X para envío gratis"*.
 5. **Dos caminos de compra:**
    - **Pedir por WhatsApp:** el sitio guarda el pedido en Firestore con estado `pendiente_pago` y abre WhatsApp con un mensaje listo, por ejemplo:
-     > *Hola LORECULTO 👋 Pedido **#LC-0042**: 2× "Can I get a Hoo yaa?" Oversize Negra M. Envío a Guayaquil. Total $53.00*
+     > *Hola LoreCulto, quiero hacer este pedido (LC-7KQ2MX): 2× "Can I get a Hoo yaa?" · Camiseta oversize · Negro · M — $50.00. Envío: Guayaquil (gratis). Total: $50.00*
    - **Checkout en la web:** nombre, teléfono, ciudad, dirección y método de pago:
      - **MVP:** transferencia bancaria o **DeUna**. El cliente sube o envía el comprobante y el equipo lo valida en el panel.
      - **Fase 3:** pago con tarjeta mediante **PayPhone**, confirmado de forma automática.
 6. **Pago confirmado.** El equipo marca el pedido como `pagado` y entra a producción.
-7. **Seguimiento.** En `loreculto.com/seguimiento`, el cliente ingresa su código (`LC-0042`) y ve el estado y, cuando aplique, la guía de envío.
+7. **Seguimiento.** En `loreculto.com/seguimiento`, el cliente ingresa su código (`LC-7KQ2MX`) y ve el estado y, cuando aplique, la guía de envío.
 
 ### Estados de un pedido
 
@@ -310,7 +310,7 @@ Un diseño aparece en la tienda solo si `diseno.visible == true` **y** su drop e
 
 ```js
 {
-  codigo: "LC-0042",
+  codigo: "LC-7KQ2MX",               // también es el ID del documento. Aleatorio (sin 0/O ni 1/I) para que nadie adivine pedidos ajenos
   canal: "whatsapp",                 // whatsapp | web
   estado: "pagado",
   cliente: { nombre, telefono, correo, ciudad, provincia, direccion, referencia },
@@ -343,7 +343,7 @@ Un diseño aparece en la tienda solo si `diseno.visible == true` **y** su drop e
 Documento público mínimo, **sin datos personales**, para la página de seguimiento:
 
 ```js
-// seguimiento/LC-0042
+// seguimiento/LC-7KQ2MX
 { estado: "enviado", courier: "Servientrega", guia: "123456789", actualizadoEn: Timestamp }
 ```
 
@@ -365,7 +365,7 @@ Documento público mínimo, **sin datos personales**, para la página de seguimi
 
 ```js
 {
-  whatsapp: "5939XXXXXXXX",
+  whatsapp: "5939XXXXXXXX",          // se edita en el panel: Configuración → WhatsApp de la tienda
   envio: { guayaquil: 3.00, nacional: 5.00, especial: 6.00, gratisDesde: 40.00 },
   datosBancarios: { banco, tipoCuenta, numero, titular, cedulaRuc },
   avisoEntrega: "Se estampa para ti. Llega en 2 a 6 días hábiles según tu ciudad."

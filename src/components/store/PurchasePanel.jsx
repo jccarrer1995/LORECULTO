@@ -1,6 +1,6 @@
 import { COLORS, MAX_QUANTITY_PER_ITEM } from '../../utils/constants.js'
 import { formatUSD } from '../../utils/format.js'
-import Button from '../ui/Button.jsx'
+import AddToCart from './AddToCart.jsx'
 import OptionGroup from '../ui/OptionGroup.jsx'
 import QuantityStepper from '../ui/QuantityStepper.jsx'
 import TagBadge from '../ui/TagBadge.jsx'
@@ -42,12 +42,7 @@ export default function PurchasePanel({ design, selection, deliveryNotice }) {
         onChange={(value) => select('quantity', value)}
       />
 
-      <div className="space-y-2">
-        <Button size="lg" className="w-full sm:w-auto" disabled>
-          {size ? 'Agregar al carrito' : 'Elige tu talla'}
-        </Button>
-        <p className="text-xs text-bone/50">El carrito se habilita en la siguiente versión de la tienda.</p>
-      </div>
+      <AddToCart design={design} selection={selection} />
 
       <p className="rounded-xl border border-line bg-panel px-4 py-3 text-sm text-bone/70">{deliveryNotice}</p>
     </div>

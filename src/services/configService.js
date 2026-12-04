@@ -1,7 +1,8 @@
 import { doc, getDoc, setDoc, writeBatch } from 'firebase/firestore/lite'
 import { db } from '../lib/firebase.js'
 import { COLLECTIONS, DEFAULT_GARMENTS, DEFAULT_STORE_CONFIG, DEFAULT_TOPICS, STORE_CONFIG_ID } from '../utils/constants.js'
-import { withTimestamps } from './shared.js'
+import { validateStoreContact } from '../utils/orderValidation.js'
+import { assertValid, withTimestamps } from './shared.js'
 
 /**
  * @typedef {Object} StoreConfig
@@ -34,6 +35,18 @@ export async function getStoreConfig() {
  */
 export async function updateStoreConfig(changes) {
   await setDoc(storeConfigRef, withTimestamps(changes), { merge: true })
+}
+
+/**
+ * Guarda el WhatsApp de la tienda, que recibe los pedidos. Acepta el formato local (0991234567).
+ * @param {{ whatsapp: string }} input
+ * @returns {Promise<string>} el número guardado, en formato internacional (593991234567)
+ * @throws {import('../utils/validation.js').ValidationError} si el número no es válido
+ */
+export async function updateStoreContact(input) {
+  const { whatsapp } = assertValid(validateStoreContact(input))
+  await updateStoreConfig({ whatsapp })
+  return whatsapp
 }
 
 /**

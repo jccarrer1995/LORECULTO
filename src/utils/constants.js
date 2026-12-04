@@ -28,6 +28,15 @@ export const DESIGN_TAGS = Object.freeze({
 /** Unidades máximas de una misma variante por pedido. */
 export const MAX_QUANTITY_PER_ITEM = 10
 
+/** Líneas distintas que admite un pedido (las reglas de Firestore aceptan hasta 20). */
+export const MAX_CART_LINES = 20
+
+/** Canales por los que entra un pedido. */
+export const ORDER_CHANNELS = Object.freeze({
+  WHATSAPP: 'whatsapp',
+  WEB: 'web',
+})
+
 /** Máximo sugerido de diseños visibles a la vez (README, sección 5). */
 export const MAX_VISIBLE_DESIGNS = 30
 
