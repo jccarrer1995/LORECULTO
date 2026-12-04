@@ -340,7 +340,7 @@ Un diseño aparece en la tienda solo si `diseno.visible == true` **y** su drop e
 
 ### `seguimiento`
 
-Documento público mínimo, **sin datos personales**, para la página de seguimiento:
+Documento público mínimo, **sin datos personales**, para la página de seguimiento. Lo crea y actualiza el panel en cada cambio de estado (el primero, al confirmar el pago), así que un pedido recién hecho todavía no tiene seguimiento:
 
 ```js
 // seguimiento/LC-7KQ2MX

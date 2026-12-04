@@ -37,6 +37,11 @@ export const ORDER_CHANNELS = Object.freeze({
   WEB: 'web',
 })
 
+export const ORDER_CHANNEL_LABELS = Object.freeze({
+  [ORDER_CHANNELS.WHATSAPP]: 'WhatsApp',
+  [ORDER_CHANNELS.WEB]: 'Web',
+})
+
 /** Máximo sugerido de diseños visibles a la vez (README, sección 5). */
 export const MAX_VISIBLE_DESIGNS = 30
 

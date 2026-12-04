@@ -54,6 +54,44 @@ export function validateOrder({ canal, items = [], zonaEnvio }, rates) {
   )
 }
 
+const PHONE_DIGITS = /^\d{7,15}$/
+
+/**
+ * Valida los datos del cliente que el equipo completa en el panel (llegan por WhatsApp).
+ * Todos son opcionales; el teléfono, si se escribe, debe tener entre 7 y 15 dígitos.
+ * @param {Record<string, any>} input
+ * @returns {{ valid: boolean, errors: Record<string, string>, value: { cliente: Record<string, string>, notas: string } }}
+ */
+export function validateOrderCustomer(input) {
+  const cliente = {
+    nombre: sanitizeText(input.nombre, 80),
+    telefono: String(input.telefono ?? '').replace(/\D/g, '').slice(0, 15),
+    ciudad: sanitizeText(input.ciudad, 60),
+    direccion: sanitizeText(input.direccion, 200),
+    referencia: sanitizeText(input.referencia, 200),
+  }
+  const value = { cliente, notas: sanitizeText(input.notas, 500) }
+  return validationResult(
+    value,
+    collectErrors([
+      ['telefono', cliente.telefono !== '' && !PHONE_DIGITS.test(cliente.telefono), 'Escribe un teléfono válido, por ejemplo 0991234567.'],
+    ]),
+  )
+}
+
+/**
+ * Valida los datos del envío al marcar un pedido como enviado.
+ * @param {{ courier?: string, guia?: string }} input
+ * @returns {{ valid: boolean, errors: Record<string, string>, value: { courier: string, guia: string } }}
+ */
+export function validateShipment(input) {
+  const value = { courier: sanitizeText(input.courier, 60), guia: sanitizeText(input.guia, 60) }
+  return validationResult(
+    value,
+    collectErrors([['courier', value.courier.length < 2, 'Indica quién lleva el pedido (courier o motorizado).']]),
+  )
+}
+
 /**
  * Valida el número de WhatsApp de la tienda (panel, Configuración).
  * @param {{ whatsapp: string }} input

@@ -59,3 +59,20 @@ export function slugify(text) {
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '')
 }
+
+const dateTimeFormatter = new Intl.DateTimeFormat('es-EC', {
+  day: 'numeric',
+  month: 'short',
+  hour: 'numeric',
+  minute: '2-digit',
+})
+
+/**
+ * Fecha y hora legibles, ej. "3 dic, 20:54" (o '' si no hay fecha).
+ * @param {unknown} value  Timestamp o Date
+ * @returns {string}
+ */
+export function formatDateTime(value) {
+  const date = toJsDate(value)
+  return date ? dateTimeFormatter.format(date) : ''
+}

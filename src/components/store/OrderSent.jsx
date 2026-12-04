@@ -16,8 +16,11 @@ export default function OrderSent({ code, link }) {
         <p className="font-display text-3xl tracking-wider text-culto-light">{code}</p>
       </div>
       <p className="text-bone/70">
-        Envíanos el mensaje por WhatsApp para confirmar tu pedido. Guarda el código: con él puedes ver el estado en
-        Seguimiento.
+        Envíanos el mensaje por WhatsApp para confirmar tu pedido. Guarda el código: con él puedes ver el estado en{' '}
+        <Link to={`/seguimiento?codigo=${code}`} className="font-semibold text-culto-light underline-offset-4 hover:underline">
+          Seguimiento
+        </Link>
+        .
       </p>
       <div className="flex flex-col gap-3 sm:flex-row sm:justify-center">
         <a
