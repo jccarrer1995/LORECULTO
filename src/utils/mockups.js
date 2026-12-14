@@ -40,6 +40,13 @@ export const getFirstMockup = (design) =>
   Object.values(design?.mockups ?? {}).find((ids) => ids?.length > 0)?.[0] ?? null
 
 /**
+ * Todos los mockups del diseño sin repetir. El primero coincide con getFirstMockup.
+ * @param {{ mockups?: Record<string, string[]> }} design
+ * @returns {string[]} public_id de Cloudinary
+ */
+export const getAllMockups = (design) => [...new Set(Object.values(design?.mockups ?? {}).flat())]
+
+/**
  * @param {{ mockups?: Record<string, string[]> }} design
  * @returns {boolean}
  */

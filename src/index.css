@@ -12,6 +12,38 @@
 
   --font-display: "Archivo Black", "Arial Black", Impact, system-ui, sans-serif;
   --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  /* Glitch de las tarjetas del catálogo: la foto entra en franjas, con destellos culto y crown. */
+  --animate-glitch-in: glitch-in 350ms step-end;
+  --animate-glitch-culto: glitch-culto 350ms step-end forwards;
+  --animate-glitch-crown: glitch-crown 350ms step-end forwards;
+
+  @keyframes glitch-in {
+    0% { clip-path: inset(62% 0 18% 0); transform: translateX(-6%); }
+    20% { clip-path: inset(12% 0 52% 0); transform: translateX(5%); }
+    40% { clip-path: inset(38% 0 10% 0); transform: translateX(-4%); }
+    60% { clip-path: inset(6% 0 24% 0); transform: translateX(2%); }
+    80% { clip-path: inset(0 0 6% 0); transform: translateX(-1%); }
+    100% { clip-path: inset(0); transform: none; }
+  }
+
+  @keyframes glitch-culto {
+    0% { clip-path: inset(22% 0 73% 0); transform: translateX(8%); }
+    20% { clip-path: inset(55% 0 37% 0); transform: translateX(-7%); }
+    40% { clip-path: inset(14% 0 82% 0); transform: translateX(6%); }
+    60% { clip-path: inset(70% 0 24% 0); transform: translateX(-5%); }
+    80% { clip-path: inset(44% 0 53% 0); transform: translateX(3%); }
+    100% { opacity: 0; }
+  }
+
+  @keyframes glitch-crown {
+    0% { clip-path: inset(78% 0 18% 0); transform: translateX(-8%); }
+    20% { clip-path: inset(34% 0 62% 0); transform: translateX(7%); }
+    40% { clip-path: inset(60% 0 33% 0); transform: translateX(-6%); }
+    60% { clip-path: inset(26% 0 71% 0); transform: translateX(5%); }
+    80% { clip-path: inset(82% 0 16% 0); transform: translateX(-3%); }
+    100% { opacity: 0; }
+  }
 }
 
 /*
