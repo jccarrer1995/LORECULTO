@@ -8,11 +8,10 @@ export default function GarmentSettings() {
   const { data, ready, loading, error, reload, mutate } = useAsyncData('admin:garments', getGarments)
 
   return (
-    <section className="space-y-4">
-      <h2 className="font-display text-xl uppercase">Prendas</h2>
+    <section aria-label="Prendas">
       <AsyncStatus loading={loading} error={error} onRetry={reload} hasData={ready}>
         {data?.length === 0 ? (
-          <p className="text-sm text-bone/60">Todavía no hay prendas. Usa «Inicializar datos de la tienda» más abajo.</p>
+          <p className="text-sm text-bone/60">Todavía no hay prendas. Usa «Inicializar datos de la tienda» en la pestaña Tienda.</p>
         ) : (
           <div className="grid gap-6 lg:grid-cols-2">
             {data?.map((garment) => (
