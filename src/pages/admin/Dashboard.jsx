@@ -24,11 +24,11 @@ export default function Dashboard() {
       <AsyncStatus loading={loading} error={error} onRetry={reload} hasData={ready}>
         <section className="space-y-4">
           <h2 className={sectionTitle}>Por atender</h2>
-          <div className="grid gap-4 sm:grid-cols-3">
+          <div className="grid grid-cols-3 gap-3 sm:gap-4">
             <StatCard
               label="Por cobrar"
               value={pending.toCollect.orders}
-              detail={`${formatUSD(pending.toCollect.amount)} pendientes de pago`}
+              detail={`${formatUSD(pending.toCollect.amount)} pendientes`}
               to="/admin/pedidos"
             />
             <StatCard label="Por producir" value={pending.toProduce} detail="Pagados o en producción" to="/admin/pedidos" />
@@ -41,15 +41,18 @@ export default function Dashboard() {
             <h2 className={sectionTitle}>Ventas</h2>
             <OptionGroup label="Periodo" hideLabel options={PERIOD_OPTIONS} value={period} onChange={setPeriod} />
           </div>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {/* Vendido a lo ancho y las otras tres cifras en una fila; en pantallas grandes, las cuatro juntas. */}
+          <div className="grid grid-cols-3 gap-3 sm:gap-4 lg:grid-cols-4">
             <StatCard
+              featured
+              className="col-span-3 lg:col-span-1"
               label="Vendido"
               value={formatUSD(summary.total)}
               detail={`${formatUSD(summary.products)} en productos · ${formatUSD(summary.shipping)} en envíos`}
             />
             <StatCard label="Pedidos pagados" value={summary.orders} />
             <StatCard label="Camisetas" value={summary.units} />
-            <StatCard label="Promedio por pedido" value={formatUSD(summary.average)} />
+            <StatCard label="Promedio" value={formatUSD(summary.average)} detail="por pedido" />
           </div>
           <WeeklySalesChart weeks={weekly} />
         </section>
@@ -59,13 +62,14 @@ export default function Dashboard() {
           <p className="-mt-2 text-sm text-bone/60">
             {SALES_PERIODS[period].label}: {plural(summary.orders, ORDER_UNIT)}.
           </p>
-          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-            <RankingList title="Diseños más vendidos" rows={rankings.designs} />
-            <RankingList title="Tallas" rows={rankings.sizes} />
-            <RankingList title="Colores" rows={rankings.colors} />
-            <RankingList title="Prendas" rows={rankings.garments} />
-            <RankingList title="Canal" rows={rankings.channels} unit={ORDER_UNIT} />
-            <RankingList title="Zona de envío" rows={rankings.zones} unit={ORDER_UNIT} />
+          {/* Los rankings de nombres largos van a lo ancho y los cortos de a dos; en pantallas grandes, de a tres. */}
+          <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
+            <RankingList className="col-span-2 lg:col-span-1" title="Diseños más vendidos" rows={rankings.designs} />
+            <RankingList compact title="Tallas" rows={rankings.sizes} />
+            <RankingList compact title="Colores" rows={rankings.colors} />
+            <RankingList compact title="Prendas" rows={rankings.garments} />
+            <RankingList compact title="Canal" rows={rankings.channels} unit={ORDER_UNIT} />
+            <RankingList className="col-span-2 lg:col-span-1" title="Zona de envío" rows={rankings.zones} unit={ORDER_UNIT} />
           </div>
         </section>
       </AsyncStatus>
