@@ -1,4 +1,4 @@
-import { createBrowserRouter } from 'react-router'
+import { createBrowserRouter, redirect } from 'react-router'
 import StoreLayout from './layouts/StoreLayout.jsx'
 import About from './pages/store/About.jsx'
 import Home from './pages/store/Home.jsx'
@@ -41,7 +41,8 @@ export const router = createBrowserRouter([
     children: [
       { index: true, lazy: admin(() => import('./pages/admin/Dashboard.jsx')) },
       { path: 'disenos', lazy: admin(() => import('./pages/admin/Designs.jsx')) },
-      { path: 'drops', lazy: admin(() => import('./pages/admin/Drops.jsx')) },
+      // Drops vive ahora como pestaña de Diseños; el enlace viejo lleva ahí.
+      { path: 'drops', loader: () => redirect('/admin/disenos?pestana=drops') },
       { path: 'tematicas', lazy: admin(() => import('./pages/admin/Topics.jsx')) },
       { path: 'pedidos', lazy: admin(() => import('./pages/admin/Orders.jsx')) },
       { path: 'inventario', lazy: admin(() => import('./pages/admin/Inventory.jsx')) },

@@ -36,11 +36,14 @@ export function useDesigns() {
       id ? updateDesign(id, input, garmentIds) : createDesign({ ...input, orden: nextOrder(designs) }, garmentIds),
     )
 
-  /** Mueve un diseño una posición arriba (-1) o abajo (+1). */
-  const moveDesign = (index, direction) => {
+  /**
+   * Mueve un diseño una posición arriba (-1) o abajo (+1) dentro de `list` (ej. los de un drop):
+   * intercambia su orden con el vecino de esa lista.
+   */
+  const moveDesign = (list, index, direction) => {
     const target = index + direction
-    if (target < 0 || target >= designs.length) return Promise.resolve()
-    const [upper, lower] = direction < 0 ? [designs[target], designs[index]] : [designs[index], designs[target]]
+    if (target < 0 || target >= list.length) return Promise.resolve()
+    const [upper, lower] = direction < 0 ? [list[target], list[index]] : [list[index], list[target]]
     return mutate(() => swapDesignOrder(upper, lower))
   }
 

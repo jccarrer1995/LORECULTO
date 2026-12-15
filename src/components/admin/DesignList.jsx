@@ -66,14 +66,14 @@ function DesignRow({ design, dropName, topicName, actions }) {
 
 /**
  * Diseños en el orden del catálogo, con visibilidad, orden y edición.
- * @param {{ designs: Array<Record<string, any>>, dropNames: Record<string, string>, topicNames: Record<string, string>, onToggle: (id: string, visible: boolean) => void, onMove: (index: number, direction: number) => void, onEdit: (design: Record<string, any>) => void }} props
+ * @param {{ designs: Array<Record<string, any>>, firstIndex: number, orderTotal: number, dropNames: Record<string, string>, topicNames: Record<string, string>, onToggle: (id: string, visible: boolean) => void, onMove: ((index: number, direction: number) => void) | null, onEdit: (design: Record<string, any>) => void }} props
+ *   designs: los de la página actual. firstIndex: posición del primero dentro de la lista filtrada, de orderTotal diseños.
+ *   onMove: null oculta las flechas (ej. mientras se busca).
  */
-export default function DesignList({ designs, dropNames, topicNames, onToggle, onMove, onEdit }) {
-  if (designs.length === 0) return <p className="text-bone/60">Todavía no hay diseños.</p>
-
+export default function DesignList({ designs, firstIndex, orderTotal, dropNames, topicNames, onToggle, onMove, onEdit }) {
   return (
     <ul className="divide-y divide-line rounded-2xl border border-line bg-panel">
-      {designs.map((design, index) => (
+      {designs.map((design, offset) => (
         <DesignRow
           key={design.id}
           design={design}
@@ -82,7 +82,7 @@ export default function DesignList({ designs, dropNames, topicNames, onToggle, o
           actions={{
             onToggle,
             onEdit,
-            moveButtons: <MoveButtons index={index} total={designs.length} onMove={onMove} />,
+            moveButtons: onMove && <MoveButtons index={firstIndex + offset} total={orderTotal} onMove={onMove} />,
           }}
         />
       ))}
