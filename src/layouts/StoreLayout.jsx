@@ -1,4 +1,4 @@
-import { Link, NavLink, Outlet } from 'react-router'
+import { Link, NavLink, Outlet, ScrollRestoration } from 'react-router'
 import BrandLogo from '../components/BrandLogo.jsx'
 import CartLink from '../components/store/CartLink.jsx'
 import ThemeToggle from '../components/ui/ThemeToggle.jsx'
@@ -35,6 +35,8 @@ const FOOTER_GROUPS = [
 export default function StoreLayout() {
   return (
     <CartProvider>
+      {/* Cada página nueva empieza arriba; al volver atrás se recupera donde estaba. */}
+      <ScrollRestoration />
       <div className="flex min-h-dvh flex-col">
         <header className="sticky top-0 z-20 border-b border-line bg-ink/90 backdrop-blur">
           <div className="mx-auto flex h-20 max-w-6xl items-center justify-between gap-2 px-4 sm:gap-3">
