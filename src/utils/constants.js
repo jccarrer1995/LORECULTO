@@ -22,6 +22,12 @@ export const COLORS = Object.freeze({
   blanco: 'Blanco',
 })
 
+/** Color de la tela de cada color, para las muestras redondas del filtro del catálogo. */
+export const COLOR_SWATCHES = Object.freeze({
+  negro: '#141414',
+  blanco: '#f7f7f5',
+})
+
 export const DESIGN_TAGS = Object.freeze({
   HOT: 'HOT',
   NUEVO: 'NUEVO',

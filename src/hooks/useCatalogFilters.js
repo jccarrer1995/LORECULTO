@@ -24,7 +24,7 @@ export function useCatalogFilters(topics) {
 
   return {
     filters: { ...filters, tematica },
-    isFiltered: filters !== NO_FILTERS || tematica !== '',
+    isFiltered: Boolean(filters.prenda || filters.color || tematica),
     setFilters: ({ prenda, color }) => setFilters({ prenda, color }),
     setTopic,
     clearFilters: () => {

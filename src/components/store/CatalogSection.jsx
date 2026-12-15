@@ -3,9 +3,8 @@ import { useCatalogFilters } from '../../hooks/useCatalogFilters.js'
 import { filterDesigns, getTopicsWithDesigns } from '../../utils/catalog.js'
 import AsyncStatus from '../ui/AsyncStatus.jsx'
 import Button from '../ui/Button.jsx'
-import CatalogFilters from './CatalogFilters.jsx'
 import CatalogGrid, { CatalogSkeleton } from './CatalogGrid.jsx'
-import TopicPills from './TopicPills.jsx'
+import CatalogToolbar from './CatalogToolbar.jsx'
 
 function EmptyCatalog({ filtered, onClear }) {
   if (!filtered) {
@@ -21,7 +20,7 @@ function EmptyCatalog({ filtered, onClear }) {
   )
 }
 
-/** Catálogo público: pills de temáticas arriba y filtros por prenda y color. */
+/** Catálogo público: temáticas a la vista y filtros de prenda y color en una hoja. */
 export default function CatalogSection() {
   const { designs, garments, topics, garmentsById, ready, loading, error, reload } = useCatalog()
   const shownTopics = getTopicsWithDesigns(topics, designs)
@@ -31,13 +30,20 @@ export default function CatalogSection() {
   return (
     <section className="space-y-6" aria-labelledby="catalogo">
       <div className="space-y-4">
-        <div className="flex flex-wrap items-end justify-between gap-6">
-          <h2 id="catalogo" className="font-display text-2xl uppercase">
-            El drop
-          </h2>
-          {designs.length > 0 && <CatalogFilters garments={garments} filters={filters} onChange={setFilters} />}
-        </div>
-        {shownTopics.length > 0 && <TopicPills topics={shownTopics} value={filters.tematica} onChange={setTopic} />}
+        <h2 id="catalogo" className="font-display text-2xl uppercase">
+          El drop
+        </h2>
+        {designs.length > 0 && (
+          <CatalogToolbar
+            designs={designs}
+            garments={garments}
+            topics={shownTopics}
+            filters={filters}
+            shownCount={shown.length}
+            onFilters={setFilters}
+            onTopic={setTopic}
+          />
+        )}
       </div>
       <AsyncStatus loading={loading} error={error} onRetry={reload} hasData={ready} fallback={<CatalogSkeleton />}>
         {shown.length > 0 ? (
