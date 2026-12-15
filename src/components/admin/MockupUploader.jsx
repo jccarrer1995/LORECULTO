@@ -72,7 +72,7 @@ export default function MockupUploader({ combos, mockups, onChange, error }) {
     <div className="space-y-4">
       <p className="text-xs text-bone/50">
         Puedes subir varias fotos por combinación (frente, espalda, detalle). La primera es la portada; usa las flechas
-        para ordenarlas.
+        para ordenarlas. Un color sin fotos no se ofrece en la tienda.
       </p>
       {combos.map(({ key, label }) => {
         const images = mockups[key] ?? []

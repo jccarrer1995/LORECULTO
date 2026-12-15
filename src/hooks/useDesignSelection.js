@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import { getDesignGarments, getGarmentColors, indexById } from '../utils/catalog.js'
-import { getFirstMockup, mockupKey } from '../utils/mockups.js'
+import { getGarmentColors, getSellableGarments, indexById } from '../utils/catalog.js'
+import { getComboMockups, getFirstMockup } from '../utils/mockups.js'
 
 /** Primer valor de la lista si el elegido ya no está disponible (ej. al cambiar de prenda). */
 const keepIfAvailable = (value, available, fallback = available[0] ?? '') =>
@@ -8,20 +8,27 @@ const keepIfAvailable = (value, available, fallback = available[0] ?? '') =>
 
 /**
  * Selección de prenda, color, talla y cantidad en la ficha de un diseño.
+ * Solo se ofrecen las prendas y colores con mockups subidos.
  * Los valores derivados (precio, imágenes, colores posibles) se calculan en render.
  * @param {Record<string, any>} design
  * @param {Array<Record<string, any>>} garments  prendas activas
+ * @param {{ prenda?: string, color?: string }} [initial]  prenda y color con que abrir la ficha (ej. los filtros del catálogo)
  */
-export function useDesignSelection(design, garments) {
-  const garmentOptions = getDesignGarments(design, indexById(garments))
-  const [selection, setSelection] = useState({ garmentId: '', color: '', size: '', quantity: 1 })
+export function useDesignSelection(design, garments, initial = {}) {
+  const garmentOptions = getSellableGarments(design, indexById(garments))
+  const [selection, setSelection] = useState({
+    garmentId: initial.prenda ?? '',
+    color: initial.color ?? '',
+    size: '',
+    quantity: 1,
+  })
 
   const garment = garmentOptions.find(({ id }) => id === selection.garmentId) ?? garmentOptions[0] ?? null
   const colors = getGarmentColors(design, garment)
   const color = keepIfAvailable(selection.color, colors)
   const sizes = garment?.tallas ?? []
   const size = keepIfAvailable(selection.size, sizes, '')
-  const comboMockups = design.mockups?.[mockupKey(garment?.id, color)] ?? []
+  const comboMockups = getComboMockups(design, garment?.id, color)
 
   return {
     garmentOptions,

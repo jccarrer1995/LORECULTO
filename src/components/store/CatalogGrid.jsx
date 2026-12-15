@@ -19,9 +19,9 @@ export function CatalogSkeleton() {
 
 /**
  * Grilla de diseños del catálogo.
- * @param {{ designs: Array<Record<string, any>>, garmentsById: Record<string, any> }} props
+ * @param {{ designs: Array<Record<string, any>>, garmentsById: Record<string, any>, filters: { prenda: string, color: string } }} props
  */
-export default function CatalogGrid({ designs, garmentsById }) {
+export default function CatalogGrid({ designs, garmentsById, filters }) {
   return (
     <div className={GRID_CLASS}>
       {designs.map((design, index) => (
@@ -29,6 +29,7 @@ export default function CatalogGrid({ designs, garmentsById }) {
           key={design.id}
           design={design}
           startingPrice={getStartingPrice(design, garmentsById)}
+          filters={filters}
           priority={index < ABOVE_THE_FOLD}
         />
       ))}

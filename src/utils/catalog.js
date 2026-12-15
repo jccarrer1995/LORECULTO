@@ -1,5 +1,5 @@
 import { DEFAULT_TOPICS } from './constants.js'
-import { hasMockups } from './mockups.js'
+import { getComboMockups, getFilteredMockups, hasMockups } from './mockups.js'
 
 /** Filtros vacíos del catálogo: todas las prendas y todos los colores. */
 export const NO_FILTERS = Object.freeze({ prenda: '', color: '' })
@@ -62,21 +62,33 @@ export const getDesignGarments = (design, garmentsById) =>
  * @returns {number | null}
  */
 export function getStartingPrice(design, garmentsById) {
-  const prices = getDesignGarments(design, garmentsById).map(({ precio }) => precio)
+  const prices = getSellableGarments(design, garmentsById).map(({ precio }) => precio)
   return prices.length > 0 ? Math.min(...prices) : null
 }
 
 /**
- * Colores del diseño que también existen para esa prenda.
- * @param {{ colores?: string[] }} design
- * @param {{ colores?: string[] }} garment
+ * Colores del diseño que existen para esa prenda y tienen mockups subidos.
+ * Un color sin fotos no se ofrece en la tienda.
+ * @param {{ colores?: string[], mockups?: Record<string, string[]> }} design
+ * @param {{ id: string, colores?: string[] }} garment
  * @returns {string[]}
  */
 export const getGarmentColors = (design, garment) =>
-  (design.colores ?? []).filter((color) => (garment?.colores ?? []).includes(color))
+  (design.colores ?? []).filter(
+    (color) => (garment?.colores ?? []).includes(color) && getComboMockups(design, garment.id, color).length > 0,
+  )
 
 /**
- * Diseños que se pueden mostrar con los filtros elegidos (y que tienen al menos un mockup).
+ * Prendas activas del diseño que tienen al menos un color con mockups: las que se pueden comprar.
+ * @param {{ prendas?: string[], colores?: string[], mockups?: Record<string, string[]> }} design
+ * @param {Record<string, any>} garmentsById  solo prendas activas
+ * @returns {Array<Record<string, any>>}
+ */
+export const getSellableGarments = (design, garmentsById) =>
+  getDesignGarments(design, garmentsById).filter((garment) => getGarmentColors(design, garment).length > 0)
+
+/**
+ * Diseños que se pueden mostrar con los filtros elegidos: tienen mockups de esa prenda y ese color.
  * @param {Array<Record<string, any>>} designs
  * @param {{ prenda: string, color: string, tematica?: string }} filters
  * @returns {Array<Record<string, any>>}
@@ -84,8 +96,5 @@ export const getGarmentColors = (design, garment) =>
 export const filterDesigns = (designs, { prenda, color, tematica = '' }) =>
   designs.filter(
     (design) =>
-      hasMockups(design) &&
-      (!tematica || design.tematicaId === tematica) &&
-      (!prenda || design.prendas?.includes(prenda)) &&
-      (!color || design.colores?.includes(color)),
+      (!tematica || design.tematicaId === tematica) && getFilteredMockups(design, { prenda, color }).length > 0,
   )

@@ -1,6 +1,6 @@
 import { useCardSlideshow } from '../../hooks/useCardSlideshow.js'
 import { imageSrcSet, imageUrl } from '../../lib/cloudinary.js'
-import { getAllMockups } from '../../utils/mockups.js'
+import { getFilteredMockups } from '../../utils/mockups.js'
 
 const CARD_IMAGE = { aspectRatio: '4:5' }
 const CARD_WIDTHS = [300, 450, 600, 900]
@@ -38,10 +38,10 @@ function GlitchLayers({ publicId }) {
 /**
  * Imágenes de la tarjeta: al pasar el cursor o tocarlas cambian una tras otra con un glitch corto.
  * Las demás se descargan recién en la primera interacción, para no hacer más pesado el home.
- * @param {{ design: Record<string, any>, priority?: boolean }} props
+ * @param {{ design: Record<string, any>, filters?: { prenda?: string, color?: string }, priority?: boolean }} props
  */
-export default function DesignCardImages({ design, priority = false }) {
-  const mockups = getAllMockups(design)
+export default function DesignCardImages({ design, filters, priority = false }) {
+  const mockups = getFilteredMockups(design, filters)
   const { index, step, started, markLoaded, pointerHandlers } = useCardSlideshow(mockups.length)
   const rendered = started ? mockups : mockups.slice(0, 1)
   const isGlitching = step > 0

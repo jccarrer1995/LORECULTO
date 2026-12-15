@@ -1,13 +1,19 @@
+import { useSearchParams } from 'react-router'
 import { useDesignSelection } from '../../hooks/useDesignSelection.js'
 import DesignGallery from './DesignGallery.jsx'
 import PurchasePanel from './PurchasePanel.jsx'
 
 /**
  * Ficha de un diseño: galería de la combinación elegida y panel de compra.
+ * Abre con la prenda y el color del enlace (?prenda=…&color=…) si el diseño los tiene.
  * @param {{ design: Record<string, any>, garments: Array<Record<string, any>>, deliveryNotice: string }} props
  */
 export default function DesignDetail({ design, garments, deliveryNotice }) {
-  const selection = useDesignSelection(design, garments)
+  const [searchParams] = useSearchParams()
+  const selection = useDesignSelection(design, garments, {
+    prenda: searchParams.get('prenda') ?? '',
+    color: searchParams.get('color') ?? '',
+  })
   const comboKey = `${selection.garment?.id}_${selection.color}`
 
   return (

@@ -40,11 +40,28 @@ export const getFirstMockup = (design) =>
   Object.values(design?.mockups ?? {}).find((ids) => ids?.length > 0)?.[0] ?? null
 
 /**
- * Todos los mockups del diseño sin repetir. El primero coincide con getFirstMockup.
+ * Mockups de una combinación prenda × color, o [] si no se subió ninguno.
  * @param {{ mockups?: Record<string, string[]> }} design
+ * @param {string} garment
+ * @param {string} color
  * @returns {string[]} public_id de Cloudinary
  */
-export const getAllMockups = (design) => [...new Set(Object.values(design?.mockups ?? {}).flat())]
+export const getComboMockups = (design, garment, color) => design?.mockups?.[mockupKey(garment, color)] ?? []
+
+/**
+ * Mockups de las combinaciones del diseño que coinciden con los filtros del catálogo, sin repetir.
+ * Un filtro vacío ('') acepta cualquier prenda o color.
+ * @param {{ prendas?: string[], colores?: string[], mockups?: Record<string, string[]> }} design
+ * @param {{ prenda?: string, color?: string }} [filters]
+ * @returns {string[]} public_id de Cloudinary
+ */
+export const getFilteredMockups = (design, { prenda = '', color = '' } = {}) => [
+  ...new Set(
+    getMockupCombos(design?.prendas, design?.colores)
+      .filter((combo) => (!prenda || combo.garment === prenda) && (!color || combo.color === color))
+      .flatMap(({ key }) => design.mockups?.[key] ?? []),
+  ),
+]
 
 /**
  * @param {{ mockups?: Record<string, string[]> }} design

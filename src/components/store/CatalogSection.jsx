@@ -41,7 +41,11 @@ export default function CatalogSection() {
       </div>
       <AsyncStatus loading={loading} error={error} onRetry={reload} hasData={ready} fallback={<CatalogSkeleton />}>
         {shown.length > 0 ? (
-          <CatalogGrid designs={shown} garmentsById={garmentsById} />
+          <CatalogGrid
+            designs={shown}
+            garmentsById={garmentsById}
+            filters={{ prenda: filters.prenda, color: filters.color }}
+          />
         ) : (
           <EmptyCatalog filtered={isFiltered} onClear={clearFilters} />
         )}

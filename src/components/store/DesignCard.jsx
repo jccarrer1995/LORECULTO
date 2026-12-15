@@ -4,14 +4,30 @@ import TagBadge from '../ui/TagBadge.jsx'
 import DesignCardImages from './DesignCardImages.jsx'
 
 /**
- * Tarjeta de un diseño en el catálogo.
- * @param {{ design: Record<string, any>, startingPrice: number | null, priority?: boolean }} props
+ * Enlace a la ficha que conserva la prenda y el color filtrados, ej. /d/good-days?color=blanco.
+ * @param {string} designId
+ * @param {{ prenda?: string, color?: string }} filters
  */
-export default function DesignCard({ design, startingPrice, priority = false }) {
+const designLink = (designId, { prenda = '', color = '' }) => {
+  const query = new URLSearchParams(Object.entries({ prenda, color }).filter(([, value]) => value)).toString()
+  return query ? `/d/${designId}?${query}` : `/d/${designId}`
+}
+
+/**
+ * Tarjeta de un diseño en el catálogo. Con un filtro de prenda o color muestra las fotos de esa combinación.
+ * @param {{ design: Record<string, any>, startingPrice: number | null, filters?: { prenda?: string, color?: string }, priority?: boolean }} props
+ */
+export default function DesignCard({ design, startingPrice, filters = {}, priority = false }) {
   return (
-    <Link to={`/d/${design.id}`} className="group block space-y-3">
+    <Link to={designLink(design.id, filters)} className="group block space-y-3">
       <div className="relative overflow-hidden rounded-2xl bg-panel">
-        <DesignCardImages design={design} priority={priority} />
+        {/* La key reinicia la reproducción al cambiar de filtro, porque cambian las fotos. */}
+        <DesignCardImages
+          key={`${filters.prenda ?? ''}_${filters.color ?? ''}`}
+          design={design}
+          filters={filters}
+          priority={priority}
+        />
         {design.etiquetas?.length > 0 && (
           <div className="pointer-events-none absolute top-3 left-3 z-20 flex flex-wrap gap-1">
             {design.etiquetas.map((tag) => (
