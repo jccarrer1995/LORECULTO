@@ -1,4 +1,4 @@
-import { LayoutDashboard, LogOut, Package, Settings, Shirt, ShoppingBag, Tags } from 'lucide-react'
+import { CalendarDays, LayoutDashboard, LogOut, Package, Settings, Shirt, ShoppingBag, Tags } from 'lucide-react'
 import { NavLink, useLocation } from 'react-router'
 import { logOut } from '../../lib/auth.js'
 
@@ -7,6 +7,7 @@ const ADMIN_LINKS = [
   { to: '/admin', label: 'Resumen', Icon: LayoutDashboard, end: true },
   { to: '/admin/disenos', label: 'Diseños', Icon: Shirt },
   { to: '/admin/tematicas', label: 'Temáticas', Icon: Tags },
+  { to: '/admin/calendario', label: 'Calendario', Icon: CalendarDays },
   { to: '/admin/pedidos', label: 'Pedidos', Icon: ShoppingBag },
   { to: '/admin/inventario', label: 'Inventario', Icon: Package },
   { to: '/admin/configuracion', label: 'Configuración', Icon: Settings },

@@ -44,6 +44,7 @@ export const router = createBrowserRouter([
       // Drops vive ahora como pestaña de Diseños; el enlace viejo lleva ahí.
       { path: 'drops', loader: () => redirect('/admin/disenos?pestana=drops') },
       { path: 'tematicas', lazy: admin(() => import('./pages/admin/Topics.jsx')) },
+      { path: 'calendario', lazy: admin(() => import('./pages/admin/Calendar.jsx')) },
       { path: 'pedidos', lazy: admin(() => import('./pages/admin/Orders.jsx')) },
       { path: 'inventario', lazy: admin(() => import('./pages/admin/Inventory.jsx')) },
       { path: 'configuracion', lazy: admin(() => import('./pages/admin/Settings.jsx')) },

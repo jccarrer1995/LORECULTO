@@ -5,20 +5,21 @@ import Field, { TextInput } from '../ui/Field.jsx'
 import Toggle from '../ui/Toggle.jsx'
 import FormShell from './FormShell.jsx'
 
-const toFormValues = (drop) => ({
-  nombre: drop?.nombre ?? '',
-  slug: drop?.slug ?? '',
-  fechaInicio: toDateInputValue(drop?.fechaInicio),
-  fechaFin: toDateInputValue(drop?.fechaFin),
+const toFormValues = (drop, draft) => ({
+  nombre: drop?.nombre ?? draft?.nombre ?? '',
+  slug: drop?.slug ?? draft?.slug ?? '',
+  fechaInicio: drop ? toDateInputValue(drop.fechaInicio) : (draft?.fechaInicio ?? ''),
+  fechaFin: drop ? toDateInputValue(drop.fechaFin) : (draft?.fechaFin ?? ''),
   activo: drop?.activo ?? false,
 })
 
 /**
  * Crear o editar un drop. El slug solo se elige al crearlo.
- * @param {{ drop: Record<string, any> | null, onSave: (values: Record<string, any>) => Promise<unknown>, onClose: () => void }} props
+ * Un drop nuevo puede llegar con valores sugeridos (`draft`), por ejemplo desde el Calendario.
+ * @param {{ drop: Record<string, any> | null, draft?: { nombre: string, slug: string, fechaInicio: string, fechaFin: string }, onSave: (values: Record<string, any>) => Promise<unknown>, onClose: () => void }} props
  */
-export default function DropForm({ drop, onSave, onClose }) {
-  const [values, setValues] = useState(() => toFormValues(drop))
+export default function DropForm({ drop, draft, onSave, onClose }) {
+  const [values, setValues] = useState(() => toFormValues(drop, draft))
   const { errors, saving, formError, submit } = useFormSubmit(onSave)
   const isNew = !drop
   const set = (field) => (event) => setValues((current) => ({ ...current, [field]: event.target.value }))
