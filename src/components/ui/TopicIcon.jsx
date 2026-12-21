@@ -10,14 +10,18 @@ import {
   Gift,
   Heart,
   HeartCrack,
+  House,
   Laugh,
   Moon,
+  MountainSnow,
   Music,
   PartyPopper,
   Skull,
   Smile,
   Sparkles,
   Trophy,
+  Utensils,
+  Wifi,
   Wine,
 } from 'lucide-react'
 
@@ -42,6 +46,10 @@ const ICONS = {
   moon: Moon,
   trophy: Trophy,
   dog: Dog,
+  house: House,
+  'mountain-snow': MountainSnow,
+  utensils: Utensils,
+  wifi: Wifi,
   sparkles: Sparkles,
 }
 

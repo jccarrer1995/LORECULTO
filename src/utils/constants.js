@@ -131,6 +131,10 @@ export const TOPIC_ICONS = Object.freeze({
   moon: 'Noche',
   trophy: 'Fútbol',
   dog: 'Mascotas',
+  house: 'Familia',
+  'mountain-snow': 'Ecuador',
+  utensils: 'Comida',
+  wifi: 'Internet',
   sparkles: 'Especial',
 })
 
