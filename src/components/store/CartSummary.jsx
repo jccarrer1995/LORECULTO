@@ -1,4 +1,5 @@
 import { MessageCircle } from 'lucide-react'
+import { useRef, useState } from 'react'
 import { SHIPPING_ZONES } from '../../utils/constants.js'
 import { formatUSD } from '../../utils/format.js'
 import Alert from '../ui/Alert.jsx'
@@ -26,11 +27,39 @@ const shippingText = (shipping) => {
  */
 export default function CartSummary({ order }) {
   const { rates, zone, setZone, subtotal, shipping, total, missingForFreeShipping, whatsappReady, status } = order
-  const canSend = Boolean(zone) && whatsappReady && !status.sending
+  const zoneRef = useRef(null)
+  const [zoneMissing, setZoneMissing] = useState(false)
+  const canSend = whatsappReady && !status.sending
+
+  // Sin zona el botón no se apaga: explica qué falta y lleva a elegirla.
+  const handleSend = () => {
+    if (zone) {
+      order.send()
+      return
+    }
+    setZoneMissing(true)
+    zoneRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+    zoneRef.current?.querySelector('button')?.focus({ preventScroll: true })
+  }
+
+  const chooseZone = (value) => {
+    setZoneMissing(false)
+    setZone(value)
+  }
 
   return (
     <aside className="space-y-5 rounded-2xl border border-line bg-panel p-5 sm:p-6">
-      <OptionGroup label="¿A dónde lo enviamos?" options={zoneOptions(rates)} value={zone} onChange={setZone} />
+      <div
+        ref={zoneRef}
+        className={`-m-2 space-y-2 rounded-xl border p-2 transition-colors ${zoneMissing ? 'border-culto' : 'border-transparent'}`}
+      >
+        <OptionGroup label="¿A dónde lo enviamos?" options={zoneOptions(rates)} value={zone} onChange={chooseZone} />
+        {zoneMissing && (
+          <p role="alert" className="text-sm font-semibold text-culto-light">
+            Elige tu zona de envío para continuar.
+          </p>
+        )}
+      </div>
 
       <dl className="space-y-2 border-t border-line pt-4">
         <Row label="Subtotal">{formatUSD(subtotal)}</Row>
@@ -46,10 +75,13 @@ export default function CartSummary({ order }) {
           : '¡Tu pedido tiene envío gratis!'}
       </Alert>
 
-      <Button size="lg" className="inline-flex w-full items-center justify-center gap-2" disabled={!canSend} onClick={order.send}>
+      <Button size="lg" className="inline-flex w-full items-center justify-center gap-2" disabled={!canSend} onClick={handleSend}>
         <MessageCircle aria-hidden className="size-5" />
         {status.sending ? 'Registrando pedido…' : 'Pedir por WhatsApp'}
       </Button>
+      {!zone && whatsappReady && !zoneMissing && (
+        <p className="-mt-2 text-center text-xs text-bone/60">Primero elige a dónde lo enviamos.</p>
+      )}
       {!whatsappReady && !status.loading && !status.error && (
         <p className="text-sm text-bone/60">Los pedidos por WhatsApp se habilitan muy pronto.</p>
       )}

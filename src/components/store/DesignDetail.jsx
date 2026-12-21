@@ -2,6 +2,7 @@ import { useSearchParams } from 'react-router'
 import { useDesignSelection } from '../../hooks/useDesignSelection.js'
 import DesignGallery from './DesignGallery.jsx'
 import PurchasePanel from './PurchasePanel.jsx'
+import RelatedDesigns from './RelatedDesigns.jsx'
 
 /**
  * Ficha de un diseño: galería de la combinación elegida y panel de compra.
@@ -17,11 +18,14 @@ export default function DesignDetail({ design, garments, deliveryNotice }) {
   const comboKey = `${selection.garment?.id}_${selection.color}`
 
   return (
-    <article className="grid gap-8 md:grid-cols-2 md:gap-12">
-      <title>{`${design.nombre} · LoreCulto`}</title>
-      <meta name="description" content={design.descripcion || `Camiseta ${design.nombre} de LoreCulto.`} />
-      <DesignGallery key={comboKey} images={selection.images} name={design.nombre} />
-      <PurchasePanel design={design} selection={selection} deliveryNotice={deliveryNotice} />
-    </article>
+    <div className="space-y-16 pb-20 md:pb-0">
+      <article className="grid gap-8 md:grid-cols-2 md:gap-12">
+        <title>{`${design.nombre} · LoreCulto`}</title>
+        <meta name="description" content={design.descripcion || `Camiseta ${design.nombre} de LoreCulto.`} />
+        <DesignGallery key={comboKey} images={selection.images} name={design.nombre} />
+        <PurchasePanel design={design} selection={selection} deliveryNotice={deliveryNotice} />
+      </article>
+      <RelatedDesigns design={design} />
+    </div>
   )
 }

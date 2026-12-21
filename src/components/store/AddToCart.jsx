@@ -1,62 +1,33 @@
-import { useState } from 'react'
-import { Link } from 'react-router'
-import { useCart } from '../../hooks/useCart.js'
-import { cartItemKey } from '../../utils/cart.js'
+import { useAddToCart } from '../../hooks/useAddToCart.js'
+import { useInView } from '../../hooks/useInView.js'
 import Button from '../ui/Button.jsx'
+import CartDrawer from './CartDrawer.jsx'
+import StickyBuyBar from './StickyBuyBar.jsx'
 
 /**
- * Línea del carrito con la variante elegida en la ficha.
- * @param {Record<string, any>} design
- * @param {ReturnType<typeof import('../../hooks/useDesignSelection.js').useDesignSelection>} selection
- */
-const toCartItem = (design, { garment, color, size, quantity, price, images }) => ({
-  designId: design.id,
-  nombre: design.nombre,
-  garmentId: garment.id,
-  garmentNombre: garment.nombre,
-  color,
-  size,
-  quantity,
-  unitPrice: price,
-  image: images[0] ?? '',
-})
-
-/**
- * Botón para agregar la variante elegida al carrito, con confirmación y enlace al carrito.
+ * Botón para agregar la variante elegida al carrito. Al agregar abre el panel lateral del carrito.
+ * En el celular, cuando el botón sale de la vista, una barra fija abajo lo mantiene a mano.
  * @param {{ design: Record<string, any>, selection: ReturnType<typeof import('../../hooks/useDesignSelection.js').useDesignSelection> }} props
  */
 export default function AddToCart({ design, selection }) {
-  const { addItem } = useCart()
-  const [lastAddedKey, setLastAddedKey] = useState('')
-  const canAdd = selection.canAdd && selection.price !== null
+  const cart = useAddToCart(design, selection)
+  const button = useInView()
+  const label = selection.size ? 'Agregar al carrito' : 'Elige tu talla'
 
-  const handleAdd = () => {
-    const item = toCartItem(design, selection)
-    addItem(item)
-    setLastAddedKey(cartItemKey(item))
-  }
-
-  // El aviso solo se muestra mientras la selección sea la misma que se agregó.
-  const justAdded =
-    canAdd &&
-    lastAddedKey ===
-      cartItemKey({ designId: design.id, garmentId: selection.garment.id, color: selection.color, size: selection.size })
+  // Sin talla, la barra fija lleva de vuelta a las opciones en lugar de agregar.
+  const showOptions = () => button.node?.scrollIntoView({ behavior: 'smooth', block: 'center' })
 
   return (
-    <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-      <Button size="lg" className="w-full sm:w-auto" disabled={!canAdd} onClick={handleAdd}>
-        {selection.size ? 'Agregar al carrito' : 'Elige tu talla'}
-      </Button>
-      <p role="status" className="text-sm text-bone/70">
-        {justAdded && (
-          <>
-            Se agregó al carrito.{' '}
-            <Link to="/carrito" className="font-semibold text-culto-light underline-offset-4 hover:underline">
-              Ver carrito
-            </Link>
-          </>
-        )}
-      </p>
-    </div>
+    <>
+      <div ref={button.setNode}>
+        <Button size="lg" className="w-full sm:w-auto" disabled={!cart.canAdd} onClick={cart.add}>
+          {label}
+        </Button>
+      </div>
+      {!button.inView && (
+        <StickyBuyBar name={design.nombre} price={selection.price} label={label} onClick={cart.canAdd ? cart.add : showOptions} />
+      )}
+      {cart.added && <CartDrawer item={cart.added} onClose={cart.closeAdded} />}
+    </>
   )
 }

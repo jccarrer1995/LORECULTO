@@ -1,4 +1,4 @@
-import { getStartingPrice } from '../../utils/catalog.js'
+import { getPriceRange } from '../../utils/catalog.js'
 import DesignCard from './DesignCard.jsx'
 
 /** Las primeras tarjetas se ven sin hacer scroll: se cargan de inmediato. */
@@ -19,16 +19,16 @@ export function CatalogSkeleton() {
 
 /**
  * Grilla de diseños del catálogo.
- * @param {{ designs: Array<Record<string, any>>, garmentsById: Record<string, any>, filters: { prenda: string, color: string } }} props
+ * @param {{ designs: Array<Record<string, any>>, garmentsById: Record<string, any>, filters?: { prenda: string, color: string } }} props
  */
-export default function CatalogGrid({ designs, garmentsById, filters }) {
+export default function CatalogGrid({ designs, garmentsById, filters = {} }) {
   return (
     <div className={GRID_CLASS}>
       {designs.map((design, index) => (
         <DesignCard
           key={design.id}
           design={design}
-          startingPrice={getStartingPrice(design, garmentsById)}
+          priceRange={getPriceRange(design, garmentsById)}
           filters={filters}
           priority={index < ABOVE_THE_FOLD}
         />

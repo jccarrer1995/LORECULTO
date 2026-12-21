@@ -56,14 +56,15 @@ export const getDesignGarments = (design, garmentsById) =>
     .sort((a, b) => (a.orden ?? 0) - (b.orden ?? 0))
 
 /**
- * Precio más bajo entre las prendas del diseño (para "Desde $20.00"), o null.
+ * Precio más bajo y más alto entre las prendas que se venden del diseño, o null si no hay ninguna.
+ * Si son distintos, la tarjeta muestra "Desde $20.00"; si son iguales, solo el precio.
  * @param {{ prendas?: string[] }} design
  * @param {Record<string, { precio: number }>} garmentsById
- * @returns {number | null}
+ * @returns {{ min: number, max: number } | null}
  */
-export function getStartingPrice(design, garmentsById) {
+export function getPriceRange(design, garmentsById) {
   const prices = getSellableGarments(design, garmentsById).map(({ precio }) => precio)
-  return prices.length > 0 ? Math.min(...prices) : null
+  return prices.length > 0 ? { min: Math.min(...prices), max: Math.max(...prices) } : null
 }
 
 /**
@@ -98,3 +99,16 @@ export const filterDesigns = (designs, { prenda, color, tematica = '' }) =>
     (design) =>
       (!tematica || design.tematicaId === tematica) && getFilteredMockups(design, { prenda, color }).length > 0,
   )
+
+/**
+ * Otros diseños para "También te puede gustar": primero los de la misma temática, luego el resto del drop.
+ * @param {Array<Record<string, any>>} designs  catálogo público, en su orden
+ * @param {{ id: string, tematicaId?: string }} current
+ * @param {number} [limit]
+ * @returns {Array<Record<string, any>>}
+ */
+export function getRelatedDesigns(designs, current, limit = 4) {
+  const others = filterDesigns(designs, NO_FILTERS).filter(({ id }) => id !== current.id)
+  const sameTopic = (design) => Boolean(current.tematicaId) && design.tematicaId === current.tematicaId
+  return [...others.filter(sameTopic), ...others.filter((design) => !sameTopic(design))].slice(0, limit)
+}

@@ -13,11 +13,14 @@ const designLink = (designId, { prenda = '', color = '' }) => {
   return query ? `/d/${designId}?${query}` : `/d/${designId}`
 }
 
+/** "Desde $20.00" solo si las prendas tienen precios distintos; si cuestan igual, el precio a secas. */
+const priceText = ({ min, max }) => (min === max ? formatUSD(min) : `Desde ${formatUSD(min)}`)
+
 /**
  * Tarjeta de un diseño en el catálogo. Con un filtro de prenda o color muestra las fotos de esa combinación.
- * @param {{ design: Record<string, any>, startingPrice: number | null, filters?: { prenda?: string, color?: string }, priority?: boolean }} props
+ * @param {{ design: Record<string, any>, priceRange: { min: number, max: number } | null, filters?: { prenda?: string, color?: string }, priority?: boolean }} props
  */
-export default function DesignCard({ design, startingPrice, filters = {}, priority = false }) {
+export default function DesignCard({ design, priceRange, filters = {}, priority = false }) {
   return (
     <Link to={designLink(design.id, filters)} className="group block space-y-3">
       <div className="relative overflow-hidden rounded-2xl bg-panel">
@@ -38,7 +41,7 @@ export default function DesignCard({ design, startingPrice, filters = {}, priori
       </div>
       <div>
         <h3 className="font-semibold group-hover:text-culto-light">{design.nombre}</h3>
-        {startingPrice !== null && <p className="text-sm text-bone/60">Desde {formatUSD(startingPrice)}</p>}
+        {priceRange && <p className="text-sm text-bone/60">{priceText(priceRange)}</p>}
       </div>
     </Link>
   )

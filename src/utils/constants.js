@@ -12,6 +12,12 @@ export const COLLECTIONS = Object.freeze({
 /** Correo público de la tienda (privacidad y contacto). El canal preferido es WhatsApp. */
 export const STORE_EMAIL = 'lorecultostore@gmail.com'
 
+/** Redes sociales de la tienda (usuario @loreculto). */
+export const SOCIAL_LINKS = Object.freeze([
+  { id: 'instagram', label: 'Instagram', href: 'https://www.instagram.com/loreculto' },
+  { id: 'tiktok', label: 'TikTok', href: 'https://www.tiktok.com/@loreculto' },
+])
+
 /** ID del documento de configuración general dentro de `config`. */
 export const STORE_CONFIG_ID = 'tienda'
 

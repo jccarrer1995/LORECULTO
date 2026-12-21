@@ -1,6 +1,7 @@
 import { Link, NavLink, Outlet, ScrollRestoration } from 'react-router'
 import BrandLogo from '../components/BrandLogo.jsx'
 import CartLink from '../components/store/CartLink.jsx'
+import SocialLinks from '../components/store/SocialLinks.jsx'
 import ThemeToggle from '../components/ui/ThemeToggle.jsx'
 import { CartProvider } from '../context/CartContext.jsx'
 
@@ -70,6 +71,7 @@ export default function StoreLayout() {
               <p className="font-display text-base uppercase text-bone">LoreCulto</p>
               <p>Se estampa bajo pedido · Envíos a todo el país</p>
               <p>© {new Date().getFullYear()} LoreCulto. Hecho en Ecuador.</p>
+              <SocialLinks className="pt-2" />
             </div>
             {FOOTER_GROUPS.map(({ title, links }) => (
               <nav key={title} aria-label={title} className="space-y-2">
